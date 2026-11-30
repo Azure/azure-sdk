@@ -251,4 +251,20 @@ entries:
     - These changes do not impact the API of stable versions such as 4.10.2. Only code written against a beta version such as 4.11.0-beta.1 may be affected. [#40772](https://github.com/Azure/azure-sdk-for-js/pull/40772)
     - Moved `secureWrapKey` and `secureUnwrapKey` from `KeyClient` to `CryptographyClient`. Obtain a key-bound client using `KeyClient.getCryptographyClient` and omit the key name argument when calling these operations. [#40887](https://github.com/Azure/azure-sdk-for-js/pull/40887)
     - Removed support for service API version `2026-01-01-preview`; use `2026-04-01` instead. [#40772](https://github.com/Azure/azure-sdk-for-js/pull/40772)
+- Name: '@azure/arm-consumption'
+  Version: 10.1.0
+  DisplayName: Resource Management - Consumption
+  ServiceName: Consumption
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/consumption/arm-consumption/CHANGELOG.md
+  ChangelogContent: ""
+- Name: '@azure/arm-netapp'
+  Version: 26.1.0-beta.1
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/netapp/arm-netapp/CHANGELOG.md
+  ChangelogContent: ""
 
