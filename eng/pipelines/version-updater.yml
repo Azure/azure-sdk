@@ -24,6 +24,25 @@ jobs:
     parameters:
       TokenOwners:
         - Azure
+      AlwaysUseOwnerSuffix: true
+
+  - task: PowerShell@2
+    displayName: Update JavaScript and .NET packages from package managers
+    inputs:
+      pwsh: true
+      filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
+      arguments: >
+        -language js,dotnet
+        -updateDeprecated ($${{ parameters.UpdateDeprecated }} -or ((Get-Date).DayOfWeek -eq "Sunday"))
+    env:
+      GITHUB_PAT: $(GH_TOKEN_Azure)
+      NUGET_PAT: $(azure-sdk-nuget-pat)
+
+  # NuGet deprecation can outlast the GitHub App token's one-hour lifetime.
+  - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+    parameters:
+      TokenOwners:
+        - Azure
         - MicrosoftDocs
 
   - task: PowerShell@2
@@ -32,9 +51,9 @@ jobs:
       pwsh: true
       filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
       arguments: >
-        -github_pat '$(GH_TOKEN_Azure)'
-        -nuget_pat '$(azure-sdk-nuget-pat)'
-        -updateDeprecated ($${{ parameters.UpdateDeprecated }} -or ((Get-Date).DayOfWeek -eq "Sunday"))
+        -language python,cpp,go,rust,java,android
+    env:
+      GITHUB_PAT: $(GH_TOKEN_Azure)
 
   - task: PowerShell@2
     displayName: Update packages from sdk release data
