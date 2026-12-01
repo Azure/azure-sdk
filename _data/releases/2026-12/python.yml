@@ -298,4 +298,39 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-servicefabricmanagedclusters_3.1.0b3/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md
   ChangelogContent: ""
+- Name: azure-monitor-opentelemetry-exporter
+  Version: 1.0.0b60
+  DisplayName: OpenTelemetry Exporter
+  ServiceName: Monitor
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-monitor-opentelemetry-exporter_1.0.0b60/sdk/monitor/azure-monitor-opentelemetry-exporter/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+    - Align experimental feature bits with shared bitmap
+    ([49967](https://github.com/Azure/azure-sdk-for-python/pull/49967))
+    - Track accepted experimental feature opt-ins through existing Statsbeat feature metrics.
+    ([49964](https://github.com/Azure/azure-sdk-for-python/pull/49964))
+    - Add actionable multi-endpoint routing diagnostics
+    for invalid routing attributes, export/storage failures, retention evictions,
+    and capacity limits, without including sensitive routing or telemetry values.
+    ([#49946](https://github.com/Azure/azure-sdk-for-python/pull/49946))
+
+    #### Bugs Fixed
+
+    - Fixed undercounting of trace-sampled logs by exporting their sampling percentage without consuming a log attribute slot.
+    ([#50089](https://github.com/Azure/azure-sdk-for-python/pull/50089))
+    - Avoid eager multi-endpoint routed-client creation and limit temporary clients to one per
+    exporter, including concurrent exports. Single-endpoint and offline-storage behavior are unchanged.
+    ([#50130](https://github.com/Azure/azure-sdk-for-python/pull/50130))
+    - Count retained routed-storage partitions across exporter lifetimes before admitting new ones.
+    Reuse existing partitions at capacity and use non-persisting overflow without deleting pending batches.
+    Coordination is process-local; single-endpoint storage behavior is unchanged.
+    ([#50140](https://github.com/Azure/azure-sdk-for-python/pull/50140))
+    - Fixed Statsbeat routing after accepted ingestion redirects so EU SDK statistics use the EU destination, including Germany North, without resetting metric collection. Preserve OneSettings destination overrides and keep collection and export on the same route.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+    - Allow Statsbeat configurations with an unknown region to apply OneSettings defaults and resume collection after being re-enabled.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+    - Allowed ingestion redirects across trusted Azure Monitor domain suffixes within the same cloud.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
 
