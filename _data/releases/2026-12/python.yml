@@ -333,4 +333,64 @@ entries:
     ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
     - Allowed ingestion redirects across trusted Azure Monitor domain suffixes within the same cloud.
     ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+- Name: azure-batch
+  Version: 16.0.0
+  DisplayName: Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-batch_16.0.0/sdk/batch/azure-batch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed `begin_terminate_job` raising `ValueError` when options are omitted or an empty options model is supplied, by incorporating the updated generator's optional-body content-type handling.
+    - Made `BatchJobTerminateOptions`, `BatchNodeDeallocateOptions`, `BatchNodeRebootOptions`, `BatchNodeReimageOptions`, and their operation enums available through `azure.batch.models`. Updated synchronous and asynchronous operation annotations and documentation to use public model names.
+
+    #### Features Added
+
+    - Added hardware profiles and virtual machine SKU allocation strategies for pools.
+    - Added availability-zone allocation and resiliency policies for pools.
+
+    #### Breaking Changes
+
+    - Removed `BatchClient.list_pool_usage_metrics` and its asynchronous counterpart, along with the `BatchPoolUsageMetrics` and `BatchPoolUsageStatistics` models, to align with service API version `2026-10-01`.
+    - Removed `BatchPoolStatistics.usage_statistics`.
+    - Removed `RETAINED_DATA` from `BatchNodeDeallocationOption`, `BatchNodeDeallocateOption`, `BatchNodeRebootKind`, and `BatchNodeReimageOption`. Upload task data to Azure Storage and use `TASK_COMPLETION` instead. `TASK_COMPLETION` waits for tasks to finish, but does not wait for their data retention periods to expire.
+    - Dropped support for Python 3.9. Python 3.10 or later is required.
+- Name: azure-ai-finetuningsessions
+  Version: 1.0.0b3
+  DisplayName: AI Fine-Tuning Sessions
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-finetuningsessions_1.0.0b3/sdk/ai/azure-ai-finetuningsessions/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Preserve completion-feed cursor progress across reconnects, honor bounded server retry hints, and recover missed notifications through sparse result retrieval.
+    - Drain completion observers during client shutdown and let idle streams finish their bounded window so newly submitted sampling work can reuse the stream.
+    - Preserve normal synchronous sampling submission and result timeouts when completion feeds are enabled. If a close call times out, finish the shared cleanup after the workers drain.
+    - Report the canonical session ID on sampling submission and result errors without changing request routing or retry behavior.
+    - Report cumulative final sampling-call totals per client/session across reconnects and idle periods, rather than resetting counts or counting notifications and retry attempts.
+    - Preserve typed terminal errors and canonical session identifiers when session close fails, including `engine_dead` and `worker_crashed` HTTP 409 responses. Conflicting, malformed, or nonterminal codes and generic busy/deadline messages remain HTTP errors rather than being inferred as engine death.
+
+    #### Features Added
+
+    - Add capability-negotiated completion-feed observation for synchronous and asynchronous convenience sampling. Notifications trigger authoritative result retrieval; services and sessions without exact enablement retain legacy polling.
+    - Add the async-only `connection_pool_limit` client option to size the default connection pool without changing sampling concurrency or caller-supplied transports.
+    - Expose checkpoint save status, typed `CheckpointPublicationState`, publication requirements, and deployment eligibility when returned by the service.
+    - Add experimental native TIS loss, including reference-based text-only training, with an experimental warning when selected.
+    - Add explicitly opted-in native score centering, decode-time sampling head capture, multidimensional tensor shapes, and head/provenance metadata. These require compatible service support and do not enable service capabilities.
+
+    #### Breaking Changes
+
+    - `Checkpoint.time` can be `None` for pending or failed checkpoint saves. Handle missing completion timestamps before formatting, comparing, or sorting checkpoints. Completed saves retain their timestamps.
+- Name: azure-mgmt-batch
+  Version: 20.0.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-batch_20.0.0/sdk/batch/azure-mgmt-batch/CHANGELOG.md
+  ChangelogContent: ""
 
