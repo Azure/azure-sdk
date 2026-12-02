@@ -512,4 +512,12 @@ entries:
     - Omit exception details from streaming and HTTP invocation error telemetry when
     sensitive-data capture is disabled. Use Core's configured capture policy when
     available, with an environment-variable fallback for older Core versions.
+- Name: azure-mgmt-digitalassets
+  Version: 1.0.0b1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-digitalassets_1.0.0b1/sdk/digitalassets/azure-mgmt-digitalassets/CHANGELOG.md
+  ChangelogContent: ""
 
