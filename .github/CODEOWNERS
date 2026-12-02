@@ -80,18 +80,7 @@
 /**/rust.yml                     @heaths @xirzec
 /**/rust-packages.csv            @heaths @xirzec
 
-# Preserve language owners while adding an owner for the latest release CSVs.
 /_data/releases/latest/*.csv                  @Azure/azure-sdk-eng @lfraleigh
-/_data/releases/latest/android-packages.csv   @vcolin7 @lfraleigh
-/_data/releases/latest/c-packages.csv         @xirzec @lfraleigh
-/_data/releases/latest/cpp-packages.csv       @antkmsft @lfraleigh
-/_data/releases/latest/dotnet-packages.csv    @JonathanCrd @JonathanGiles @m-nash @lfraleigh
-/_data/releases/latest/ios-packages.csv       @vcolin7 @tjprescott @lfraleigh
-/_data/releases/latest/java-packages.csv      @jairmyree @JonathanGiles @lfraleigh
-/_data/releases/latest/js-packages.csv        @xirzec @maorleger @lfraleigh
-/_data/releases/latest/python-packages.csv    @kashifkhan @xirzec @lfraleigh
-/_data/releases/latest/go-packages.csv        @xirzec @jhendrixMSFT @lfraleigh
-/_data/releases/latest/rust-packages.csv      @heaths @xirzec @lfraleigh
 
 ################################################################################
 # Event yml files and CODEOWNERS should be near the bottom of CODEOWNERS files #
