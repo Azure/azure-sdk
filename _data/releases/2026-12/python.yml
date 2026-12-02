@@ -487,4 +487,29 @@ entries:
     best-effort recovery, checkpoint initialization phases by restore ID, wait for
     owned workers to stop before incompatible configuration rollback, and stop
     managers created after startup at shutdown.
+- Name: azure-ai-agentserver-responses
+  Version: 2.5.0b1
+  DisplayName: AI Agent Server - Responses
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-responses_2.5.0b1/sdk/agentserver/azure-ai-agentserver-responses/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Remove the exact caller-scoped runtime record when deferred resilient-task
+    activation fails, rather than retaining an execution that never started.
+- Name: azure-ai-agentserver-invocations
+  Version: 1.4.0b1
+  DisplayName: AI Agent Server - Invocations
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-invocations_1.4.0b1/sdk/agentserver/azure-ai-agentserver-invocations/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Omit exception details from streaming and HTTP invocation error telemetry when
+    sensitive-data capture is disabled. Use Core's configured capture policy when
+    available, with an environment-variable fallback for older Core versions.
 
