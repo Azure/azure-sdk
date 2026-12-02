@@ -299,4 +299,12 @@ entries:
 
     - Added group state APIs to set or clear the current connection's group state, subscribe to group state changes, and read cached group state records.
     - Added `recovering` and `recovered` lifecycle events with `OnRecoveringArgs` and `OnRecoveredArgs` to observe reliable recovery of the same logical connection.
+- Name: '@azure/arm-mongocluster'
+  Version: 1.4.0-beta.1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/arm-mongocluster_1.4.0-beta.1/sdk/mongocluster/arm-mongocluster/CHANGELOG.md
+  ChangelogContent: ""
 
