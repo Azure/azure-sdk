@@ -283,4 +283,20 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/arm-digitalassets_1.0.0-beta.1/sdk/digitalassets/arm-digitalassets/CHANGELOG.md
   ChangelogContent: ""
+- Name: '@azure/web-pubsub-client'
+  Version: 1.2.0
+  DisplayName: Web PubSub Client
+  ServiceName: Web PubSub
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub-client_1.2.0/sdk/web-pubsub/web-pubsub-client/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed `invokeEvent` hanging when a successful response contains a JSON `null` payload.
+
+    #### Features Added
+
+    - Added group state APIs to set or clear the current connection's group state, subscribe to group state changes, and read cached group state records.
+    - Added `recovering` and `recovered` lifecycle events with `OnRecoveringArgs` and `OnRecoveredArgs` to observe reliable recovery of the same logical connection.
 
