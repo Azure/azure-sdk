@@ -30,7 +30,6 @@
 
 # Fallback
 /** @mayurid @xirzec @JonathanGiles @lmazuel
-*.csv @mayurid @xirzec @JonathanGiles @lmazuel @lfraleigh
 
 # Engineering systems documents
 /docs/android/                   @JonathanGiles
@@ -51,36 +50,48 @@
 /eng/common/                     @Azure/azure-sdk-eng @Azure/azure-sdk-sync-approvers
 /_posts/                         @lfraleigh
 /_data/                          @Azure/azure-sdk-eng
-/_data/**/*.csv                  @Azure/azure-sdk-eng @lfraleigh
 /**/android.md                   @vcolin7
 /**/android.yml                  @vcolin7
-/**/android-packages.csv         @vcolin7 @lfraleigh
+/**/android-packages.csv         @vcolin7
 /**/c.md                         @xirzec
-/**/c-packages.csv               @xirzec @lfraleigh
+/**/c-packages.csv               @xirzec
 /**/cpp.md                       @antkmsft @xirzec
 /**/cpp.yml                      @antkmsft @xirzec
-/**/cpp-packages.csv             @antkmsft @lfraleigh
+/**/cpp-packages.csv             @antkmsft
 /**/dotnet.md                    @JonathanCrd @JonathanGiles @m-nash 
 /**/dotnet.yml                   @JonathanCrd @JonathanGiles @m-nash
-/**/dotnet-packages.csv          @JonathanCrd @JonathanGiles @m-nash @lfraleigh
+/**/dotnet-packages.csv          @JonathanCrd @JonathanGiles @m-nash 
 /**/ios.md                       @vcolin7 @tjprescott
 /**/ios.yml                      @vcolin7 @tjprescott
-/**/ios-packages.csv             @vcolin7 @tjprescott @lfraleigh
+/**/ios-packages.csv             @vcolin7 @tjprescott
 /**/java.md                      @jairmyree @JonathanGiles
 /**/java.yml                     @jairmyree @JonathanGiles
-/**/java-packages.csv            @jairmyree @JonathanGiles @lfraleigh
+/**/java-packages.csv            @jairmyree @JonathanGiles
 /**/js.md                        @xirzec @maorleger
 /**/js.yml                       @xirzec @maorleger
-/**/js-packages.csv              @xirzec @maorleger @lfraleigh
+/**/js-packages.csv              @xirzec @maorleger
 /**/python.md                    @kashifkhan @xirzec
 /**/python.yml                   @kashifkhan @xirzec
-/**/python-packages.csv          @kashifkhan @xirzec @lfraleigh
+/**/python-packages.csv          @kashifkhan @xirzec
 /**/go.md                        @xirzec @jhendrixMSFT
 /**/go.yml                       @xirzec @jhendrixMSFT
-/**/go-packages.csv              @xirzec @jhendrixMSFT @lfraleigh
+/**/go-packages.csv              @xirzec @jhendrixMSFT
 /**/rust.md                      @heaths @xirzec
 /**/rust.yml                     @heaths @xirzec
-/**/rust-packages.csv            @heaths @xirzec @lfraleigh
+/**/rust-packages.csv            @heaths @xirzec
+
+# Preserve language owners while adding an owner for the latest release CSVs.
+/_data/releases/latest/*.csv                  @Azure/azure-sdk-eng @lfraleigh
+/_data/releases/latest/android-packages.csv   @vcolin7 @lfraleigh
+/_data/releases/latest/c-packages.csv         @xirzec @lfraleigh
+/_data/releases/latest/cpp-packages.csv       @antkmsft @lfraleigh
+/_data/releases/latest/dotnet-packages.csv    @JonathanCrd @JonathanGiles @m-nash @lfraleigh
+/_data/releases/latest/ios-packages.csv       @vcolin7 @tjprescott @lfraleigh
+/_data/releases/latest/java-packages.csv      @jairmyree @JonathanGiles @lfraleigh
+/_data/releases/latest/js-packages.csv        @xirzec @maorleger @lfraleigh
+/_data/releases/latest/python-packages.csv    @kashifkhan @xirzec @lfraleigh
+/_data/releases/latest/go-packages.csv        @xirzec @jhendrixMSFT @lfraleigh
+/_data/releases/latest/rust-packages.csv      @heaths @xirzec @lfraleigh
 
 ################################################################################
 # Event yml files and CODEOWNERS should be near the bottom of CODEOWNERS files #
