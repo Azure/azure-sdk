@@ -341,4 +341,19 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/arm-dataprotection_5.1.0/sdk/dataprotection/arm-dataprotection/CHANGELOG.md
   ChangelogContent: ""
+- Name: '@azure/identity'
+  Version: 4.15.0-beta.3
+  DisplayName: Identity
+  ServiceName: Identity
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/identity_4.15.0-beta.3/sdk/identity/identity/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed `ManagedIdentityCredential` reporting "Network unreachable" when an endpoint returns invalid JSON with a JSON content type. The authentication error now includes the HTTP status code. [#40602](https://github.com/Azure/azure-sdk-for-js/issues/40602)
+
+    #### Breaking Changes
+
+    - Removed `GitHubActionsCredential`. [#40893](https://github.com/Azure/azure-sdk-for-js/issues/40893)
 
