@@ -647,4 +647,28 @@ entries:
     #### Bugs Fixed
 
     - Validate the destination of token-authenticated requests against the configured endpoint before authentication.
+- Name: Azure.Compute.Batch
+  Version: 1.1.0
+  DisplayName: Compute Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
+    - Fixed registry server serialization to accept host names without requiring an absolute URI.
+    - Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
+    - Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
+
+    #### Features Added
+
+    - Added support for service API version `2026-10-01`.
+    - Added mixed-VM pool configuration through `VirtualMachineSkuProfile` and the `VmSkuProfile` property on pool models.
+    - Added hardware customization, zone placement, and resiliency settings to `VirtualMachineConfiguration`.
+    - Exposed the new placement policy model as `ZonePlacement`.
+    - Added `BatchNode.PublicIPAddress` and `BatchNode.PublicIPv6Address`.
+    - Added `ContainerRegistryReference.RegistryServer` for registry host names while retaining the legacy `RegistryServerUri` property.
+    - Added `BatchClientOptions.Audience` to support Microsoft Entra authentication in Azure Government, Azure China, and custom clouds while retaining Azure Public Cloud as the default.
 
