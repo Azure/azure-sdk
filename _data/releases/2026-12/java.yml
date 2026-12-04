@@ -281,4 +281,204 @@ entries:
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager_2.67.0/sdk/resourcemanager/azure-resourcemanager/CHANGELOG.md
   ChangelogContent: ""
   GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-core-serializer-json-gson
+  Version: 1.5.1
+  DisplayName: Core - Client - Core Serializer GSON JSON
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-serializer-json-gson_1.5.1/sdk/core/azure-core-serializer-json-gson/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-metrics-opentelemetry
+  Version: 1.0.0-beta.42
+  DisplayName: azure-core-metrics-opentelemetry
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-metrics-opentelemetry_1.0.0-beta.42/sdk/core/azure-core-metrics-opentelemetry/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-vertx
+  Version: 1.4.0
+  DisplayName: azure-core-http-vertx
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-vertx_1.4.0/sdk/core/azure-core-http-vertx/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback without changing defaults or mutating
+    caller-supplied Vert.x options.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+    - Added support for azure-core's `AZURE_NON_PROXY_PARSER_VERSION` setting. With version `2`, non-proxy hosts are
+    matched the same way as in the other HTTP clients, and the proxy is set on each request to a host that doesn't match
+    them. Version `1`, the default, still converts them to Vert.x's non-proxy host list, which can bypass the proxy for
+    the wrong hosts. For example, `10.*` bypasses the proxy for `100.64.0.1`, and entries without a wildcard are compared
+    case-sensitively.
+
+    #### Bugs Fixed
+
+    - Fixed the `Expect: 100-continue` fallback wait starting before the request headers were written. Time the headers
+    spent reaching the wire, such as on the first request in a JVM, shortened the wait for `100 Continue` and could
+    cause the body to be sent before the service had a chance to answer.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-okhttp
+  Version: 1.15.0
+  DisplayName: Core - Client - HTTP OkHttp
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-okhttp_1.15.0/sdk/core/azure-core-http-okhttp/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback while preserving existing defaults.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+  GroupId: com.azure
+- Name: com.azure+azure-core-test
+  Version: 1.27.0-beta.21
+  DisplayName: Core - Client - Test
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-test_1.27.0-beta.21/sdk/core/azure-core-test/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Automatic test-proxy installation now uses a per-user cache instead of a shared temporary path. On POSIX file
+    systems the cache must be owned by and accessible only to the current user. Downloads are checked against GitHub's
+    published SHA-256 digest, and the cached executable is verified before launch. Installation now happens only when a
+    test proxy needs to be started, so an already running test proxy is used without installing one.
+    - Recording now fails closed if test-proxy sanitizer registration fails, including when a sanitizer is invalid.
+    Further requests are rejected and the recording session is discarded instead of saving data without the requested
+    redactions.
+  GroupId: com.azure
+- Name: com.azure+azure-core-amqp
+  Version: 2.13.1
+  DisplayName: Core - Client - AMQP
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-amqp_2.13.1/sdk/core/azure-core-amqp/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core
+  Version: 1.62.0
+  DisplayName: Core - Client - Core
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core_1.62.0/sdk/core/azure-core/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `HttpProtocolVersion` for configuring the maximum HTTP protocol version in HTTP client builders.
+    - Added `HttpClientOptions.getMaximumHttpVersion` and `setMaximumHttpVersion` for transport-independent HTTP protocol
+    configuration. An unset or cleared maximum preserves the selected transport's existing default.
+    - Added the `AZURE_NON_PROXY_PARSER_VERSION` environment variable and system property to opt in to corrected
+    `ProxyOptions` non-proxy host matching. ([#51341](https://github.com/Azure/azure-sdk-for-java/issues/51341)) The
+    default, `1`, keeps the current matching, and `2` will become the default in a future release. Version `2` applies to
+    `setNonProxyHosts`, `http.nonProxyHosts`, `http.proxy.non-proxy-hosts`, and `NO_PROXY`. With it:
+    - `storage1*` no longer matches `storage2.example.com`, and `10.*` no longer matches `100.64.0.1`.
+    - `192.168.` no longer matches `192.1689.0.1`.
+    - `.example.com` matches `example.com` and its subdomains, but not `badexample.com`.
+    - Bracketed IPv6 addresses such as `[::1]` are matched literally instead of as a regex character class.
+
+    #### Bugs Fixed
+
+    - Fixed `RetryPolicy` synchronous retry backoff not restoring the thread's interrupt status after catching
+    `InterruptedException`, which caused callers to silently lose the interruption signal.
+    - Fixed `FluxUtil.toFluxByteBuffer` emitting each partial read backed by an array of the full chunk size, which caused
+    consumers that retain the emitted buffers, such as uploads from an `InputStream` returning small reads, to use many
+    times more memory than the data read and fail with `OutOfMemoryError`. Emitted buffers are now sized to the data
+    read.
+    - Fixed `ProxyOptions` throwing `StringIndexOutOfBoundsException` for non-proxy hosts such as `.*`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-serializer-json-jackson
+  Version: 1.7.1
+  DisplayName: Core - Client - Core Serializer Jackson JSON
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-serializer-json-jackson_1.7.1/sdk/core/azure-core-serializer-json-jackson/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+    - Upgraded Jackson from `2.18.11` to `2.18.12`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-tracing-opentelemetry
+  Version: 1.0.0-beta.69
+  DisplayName: Core - Plugin - Tracing OpenTelemetry Plugin
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-tracing-opentelemetry_1.0.0-beta.69/sdk/core/azure-core-tracing-opentelemetry/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-management
+  Version: 1.20.1
+  DisplayName: Core - Management - Core
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-management_1.20.1/sdk/core/azure-core-management/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-jdk-httpclient
+  Version: 1.4.0
+  DisplayName: azure-core-http-jdk-httpclient
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-jdk-httpclient_1.4.0/sdk/core/azure-core-http-jdk-httpclient/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to enable HTTP/2 with HTTP/1.1 fallback. Clients created without a supplied JDK builder
+    still default to HTTP/1.1.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+
+    #### Bugs Fixed
+
+    - HTTP clients created with a supplied JDK builder now honor its explicit HTTP version instead of silently
+    defaulting to HTTP/1.1.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-netty
+  Version: 1.18.0
+  DisplayName: Core - Client - HTTP Netty
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-netty_1.18.0/sdk/core/azure-core-http-netty/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback while preserving existing defaults.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+  GroupId: com.azure
 
