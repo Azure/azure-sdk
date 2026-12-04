@@ -530,4 +530,12 @@ entries:
   ChangelogContent: |-
     #### Bugs Fixed
     - Fixed an issue where `update_message` could replace encrypted message content with plaintext when no key-encryption-key was configured. Trying to update an encrypted message without a key-encryption-key will now raise an error.
+- Name: azure-mgmt-mongocluster
+  Version: 1.4.0b1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-mongocluster_1.4.0b1/sdk/mongocluster/azure-mgmt-mongocluster/CHANGELOG.md
+  ChangelogContent: ""
 
