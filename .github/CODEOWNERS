@@ -52,45 +52,35 @@
 /_data/                          @Azure/azure-sdk-eng
 /**/android.md                   @vcolin7
 /**/android.yml                  @vcolin7
-/**/android-packages.csv         @vcolin7
+/**/android-packages.csv         @vcolin7 @lfraleigh
 /**/c.md                         @xirzec
-/**/c-packages.csv               @xirzec
+/**/c-packages.csv               @xirzec @lfraleigh
 /**/cpp.md                       @antkmsft @xirzec
 /**/cpp.yml                      @antkmsft @xirzec
-/**/cpp-packages.csv             @antkmsft
+/**/cpp-packages.csv             @antkmsft @lfraleigh
 /**/dotnet.md                    @JonathanCrd @JonathanGiles @m-nash 
 /**/dotnet.yml                   @JonathanCrd @JonathanGiles @m-nash
-/**/dotnet-packages.csv          @JonathanCrd @JonathanGiles @m-nash 
+/**/dotnet-packages.csv          @JonathanCrd @JonathanGiles @m-nash @lfraleigh
 /**/ios.md                       @vcolin7 @tjprescott
 /**/ios.yml                      @vcolin7 @tjprescott
-/**/ios-packages.csv             @vcolin7 @tjprescott
+/**/ios-packages.csv             @vcolin7 @tjprescott @lfraleigh
 /**/java.md                      @jairmyree @JonathanGiles
 /**/java.yml                     @jairmyree @JonathanGiles
-/**/java-packages.csv            @jairmyree @JonathanGiles
+/**/java-packages.csv            @jairmyree @JonathanGiles @lfraleigh
 /**/js.md                        @xirzec @maorleger
 /**/js.yml                       @xirzec @maorleger
-/**/js-packages.csv              @xirzec @maorleger
+/**/js-packages.csv              @xirzec @maorleger @lfraleigh
 /**/python.md                    @kashifkhan @xirzec
 /**/python.yml                   @kashifkhan @xirzec
-/**/python-packages.csv          @kashifkhan @xirzec
+/**/python-packages.csv          @kashifkhan @xirzec @lfraleigh
 /**/go.md                        @xirzec @jhendrixMSFT
 /**/go.yml                       @xirzec @jhendrixMSFT
-/**/go-packages.csv              @xirzec @jhendrixMSFT
+/**/go-packages.csv              @xirzec @jhendrixMSFT @lfraleigh
 /**/rust.md                      @heaths @xirzec
 /**/rust.yml                     @heaths @xirzec
-/**/rust-packages.csv            @heaths @xirzec
+/**/rust-packages.csv            @heaths @xirzec @lfraleigh
 
 /_data/releases/latest/*.csv                  @Azure/azure-sdk-eng @lfraleigh
-/_data/releases/latest/android-packages.csv   @vcolin7 @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/c-packages.csv         @xirzec @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/cpp-packages.csv       @antkmsft @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/dotnet-packages.csv    @JonathanCrd @JonathanGiles @m-nash @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/go-packages.csv        @xirzec @jhendrixMSFT @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/ios-packages.csv       @vcolin7 @tjprescott @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/java-packages.csv      @jairmyree @JonathanGiles @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/js-packages.csv        @xirzec @maorleger @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/python-packages.csv    @kashifkhan @xirzec @lfraleigh @Azure/azure-sdk-eng
-/_data/releases/latest/rust-packages.csv      @heaths @xirzec @lfraleigh @Azure/azure-sdk-eng
 
 ################################################################################
 # Event yml files and CODEOWNERS should be near the bottom of CODEOWNERS files #
