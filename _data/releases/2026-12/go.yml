@@ -256,4 +256,15 @@ entries:
 
     * Fixed negative `policy.RetryOptions.RetryDelay` values using `MaxRetryDelay` instead of retrying without delay.
     * Fixed `ResponseError` allocating memory quadratic in the nesting depth of a deeply nested JSON error body. Bodies nested more than 32 levels deep are now included verbatim instead of pretty-printed.
+- Name: sdk/data/aztables
+  Version: 1.4.2
+  DisplayName: Tables
+  ServiceName: Tables
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/data/aztables/v1.4.2/sdk/data/aztables/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    * Fixed `SASSignatureValues.Sign` and `Client.GetTableSASURL` leaving the partition and row key range (`spk`, `srk`, `epk`, `erk`) out of the SAS query parameters, although the range was included in the signature. See [#27957](https://github.com/Azure/azure-sdk-for-go/issues/27957).
+    * Fixed `Client.GetTableSASURL` leaving out the `/` between the service URL and the table name when the service URL has no trailing slash, such as for a client made with `NewClientWithSharedKey`.
 
