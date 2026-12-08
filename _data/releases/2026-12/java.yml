@@ -481,4 +481,31 @@ entries:
     - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback while preserving existing defaults.
     - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
   GroupId: com.azure
+- Name: com.azure.resourcemanager+azure-resourcemanager-appnetwork
+  Version: 1.0.0
+  DisplayName: Resource Management - App Network
+  ServiceName: App Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-appnetwork_1.0.0/sdk/appnetwork/azure-resourcemanager-appnetwork/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-compute-bulkactions
+  Version: 1.0.0
+  DisplayName: Resource Management - Compute Bulk Actions
+  ServiceName: Compute Bulk Actions
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-compute-bulkactions_1.0.0/sdk/compute/azure-resourcemanager-compute-bulkactions/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-compute-workloadmanager
+  Version: 1.0.0-beta.2
+  DisplayName: Resource Management - Compute Workload Manager
+  ServiceName: Compute Workload Manager
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-compute-workloadmanager_1.0.0-beta.2/sdk/compute/azure-resourcemanager-compute-workloadmanager/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
 
