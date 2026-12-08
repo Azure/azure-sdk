@@ -4,21 +4,78 @@ parameters:
   default: false
 
 jobs:
-- job:
-  displayName: Update Versions
+- job: UpdateBranding
+  displayName: Update Branding
   pool:
     name: azsdk-pool
     demand: ImageOverride -equal ubuntu-24.04
 
-  timeoutInMinutes: 360
+  timeoutInMinutes: 120
 
   variables:
     AzureSDKClonePath: $(Pipeline.Workspace)/azure-sdk
-    AzureSDKReleaseNotesClonePath: $(Pipeline.Workspace)/azure-sdk-notes
+    BrandingWorkPath: $(Pipeline.Workspace)/branding
+    CopilotCliVersion: 1.0.118
 
   steps:
   - checkout: self
     path: azure-sdk
+
+  - template: /eng/common/pipelines/templates/steps/login-to-copilot.yml
+
+  # The agent reads untrusted READMEs and web pages, so it only gets a read-only GitHub token.
+  - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+    parameters:
+      VariableNamePrefix: GH_TOKEN_READONLY
+      TokenRequest:
+        permissions:
+          contents: read
+          metadata: read
+
+  - task: PowerShell@2
+    displayName: Copy ServiceName from RepoPath peers and build worklist
+    inputs:
+      pwsh: true
+      filePath: $(AzureSDKClonePath)/eng/scripts/Update-Package-Branding.ps1
+      arguments: >
+        -WorklistPath $(BrandingWorkPath)/branding-worklist.json
+
+  - pwsh: |
+      npm install --global @github/copilot@$(CopilotCliVersion) --registry https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-tools/npm/registry/
+      copilot --version
+    displayName: Install Copilot CLI
+
+  - pwsh: |
+      $prompt = @(
+        "WORKLIST_PATH=$(BrandingWorkPath)/branding-worklist.json"
+        "PROPOSALS_PATH=$(BrandingWorkPath)/branding-proposals.json"
+        ""
+        (Get-Content eng/pipelines/prompts/update-package-branding.md -Raw)
+      ) -join "`n"
+      copilot -p $prompt --no-ask-user --allow-all-tools --allow-all-urls `
+        --deny-tool 'shell(git push)' `
+        --add-dir $(BrandingWorkPath) `
+        --log-dir $(BrandingWorkPath)/logs `
+        --share $(BrandingWorkPath)/copilot-session.md
+      if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    displayName: Research branding with Copilot
+    workingDirectory: $(AzureSDKClonePath)
+    env:
+      COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+      GH_TOKEN: $(GH_TOKEN_READONLY)
+
+  - task: PowerShell@2
+    displayName: Apply branding proposals
+    inputs:
+      pwsh: true
+      filePath: $(AzureSDKClonePath)/eng/scripts/Update-Package-Branding.ps1
+      arguments: >
+        -ProposalsPath $(BrandingWorkPath)/branding-proposals.json
+
+  - publish: $(BrandingWorkPath)
+    artifact: branding-$(System.JobAttempt)
+    displayName: Publish branding worklist, proposals, and agent session
+    condition: succeededOrFailed()
 
   - template: /eng/common/pipelines/templates/steps/login-to-github.yml
     parameters:
@@ -26,170 +83,213 @@ jobs:
         - Azure
       AlwaysUseOwnerSuffix: true
 
-  - task: PowerShell@2
-    displayName: Update JavaScript and .NET packages from package managers
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
-      arguments: >
-        -language js,dotnet
-        -updateDeprecated ($${{ parameters.UpdateDeprecated }} -or ((Get-Date).DayOfWeek -eq "Sunday"))
-    env:
-      GITHUB_PAT: $(GH_TOKEN_Azure)
-      NUGET_PAT: $(azure-sdk-nuget-pat)
-
-  # NuGet deprecation can outlast the GitHub App token's one-hour lifetime.
-  - template: /eng/common/pipelines/templates/steps/login-to-github.yml
-    parameters:
-      TokenOwners:
-        - Azure
-        - MicrosoftDocs
-
-  - task: PowerShell@2
-    displayName: Update packages from package manager
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
-      arguments: >
-        -language python,cpp,go,rust,java,android
-    env:
-      GITHUB_PAT: $(GH_TOKEN_Azure)
-
-  - task: PowerShell@2
-    displayName: Update packages from sdk release data
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Update-Release-Versions.ps1
-      arguments: >
-        -github_pat '$(GH_TOKEN_Azure)'
-
-  - task: AzureCLI@2
-    displayName: Update release DevOps work-items
-    inputs:
-      azureSubscription: opensource-api-connection
-      scriptType: pscore
-      scriptLocation: inlineScript
-      inlineScript: |
-        $(AzureSDKClonePath)/eng/scripts/Update-DevOps-WorkItems.ps1 `
-          -github_pat '$(GH_TOKEN_Azure)'
-
-  - pwsh: |
-      # Some steps, like release notes, require this remote all the time so lets always setup even if there are no changes
-      git remote add azure-sdk-fork "https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-sdk.git"
-    displayName: Setup azure-sdk-fork remote
-    workingDirectory: $(AzureSDKClonePath)
-
   - pwsh: |
       $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
       echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
     displayName: Setup default branch
     workingDirectory: $(AzureSDKClonePath)
 
-  - pwsh: |
-      git clone https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-rest-api-specs $(Pipeline.Workspace)/azure-rest-api-specs
-    displayName: Clone azure-rest-api-specs repo
-
-  - task: PowerShell@2
-    displayName: Update Rest Specs
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Update-Spec-Versions.ps1
-      arguments: >
-        -specsRoot $(Pipeline.Workspace)/azure-rest-api-specs/
-
+  # No auto-merge: agent-proposed names need human review.
   - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
     parameters:
       BaseBranchName: $(DefaultBranch)
       RepoName: azure-sdk
       PROwner: Azure
-      PRBranchName: PackageVersionUpdates
-      CommitMsg: "Update package index with latest published versions"
-      PRTitle: "Update package index with latest published versions"
+      PRBranchName: PackageBrandingUpdates
+      CommitMsg: "Fill unknown package DisplayName and ServiceName values"
+      PRTitle: "Fill unknown package DisplayName and ServiceName values"
+      PRBody: "Generated by the Update Branding job in eng/pipelines/version-updater.yml. The build's branding artifact contains each value's source. Review names before merging."
       PushArgs: -f
       WorkingDirectory: $(AzureSDKClonePath)
       AuthToken: ''
 
-  - pwsh: |
-      gh pr merge $(Submitted.PullRequest.Number) --auto --squash
-    condition: and(succeeded(), eq(variables['HasChanges'], 'true'))
-    displayName: Apply AutoMerge to Pull Request
-    workingDirectory: $(AzureSDKClonePath)
-    env:
-      GH_TOKEN: $(GH_TOKEN_Azure)
-  - template: template/steps/generate-releasenotes.yml
-
-  - pwsh: |
-      git clone https://x-access-token:$(GH_TOKEN_MicrosoftDocs)@github.com/MicrosoftDocs/azure-dev-docs-pr $(Pipeline.Workspace)/azure-dev-docs-pr
-    displayName: Clone azure-dev-docs-pr repo
-
-  - task: PowerShell@2
-    displayName: Generate all package index markdown files
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Generate-Package-Index.ps1
-      arguments: >
-        -outputFolder $(Pipeline.Workspace)/azure-dev-docs-pr/articles/includes/
-
-  - pwsh: |
-      $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
-      echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
-    displayName: Setup default branch
-    workingDirectory: $(Pipeline.Workspace)/azure-dev-docs-pr
-
-  - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
-    parameters:
-      BaseBranchName: $(DefaultBranch)
-      RepoOwner: MicrosoftDocs
-      PROwner: MicrosoftDocs
-      RepoName: azure-dev-docs-pr
-      PRBranchName: PackageIndexUpdates
-      CommitMsg: "Update package index with latest published versions"
-      PRTitle: "Update package index with latest published versions"
-      PushArgs: -f
-      WorkingDirectory: $(Pipeline.Workspace)/azure-dev-docs-pr
-      AuthToken: ''
-
-  - pwsh: |
-      git clone https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-rest-api-specs-pr $(Pipeline.Workspace)/azure-rest-api-specs-pr --branch RPSaaSMaster
-    displayName: Clone azure-rest-api-specs-pr repo
-
-  - task: PowerShell@2
-    displayName: Update Rest Specs
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Update-Spec-Versions.ps1
-      arguments: >
-        -specsRoot $(Pipeline.Workspace)/azure-rest-api-specs-pr/
-        -mergeWithExisting $true
-
-  - pwsh: |
-      git clone https://github.com/dotnet/docs $(Pipeline.Workspace)/dotnet-docs
-    displayName: Clone dotnet docs repo
-
-  - task: PowerShell@2
-    displayName: Generate dotnet package index markdown files
-    inputs:
-      pwsh: true
-      filePath: $(AzureSDKClonePath)/eng/scripts/Generate-Package-Index.ps1
-      arguments: >
-        -language dotnet
-        -outputFolder $(Pipeline.Workspace)/dotnet-docs/docs/azure/includes/
-
-  - pwsh: |
-      $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
-      echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
-    displayName: Setup default branch
-    workingDirectory: $(Pipeline.Workspace)/dotnet-docs
-
-  - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
-    parameters:
-      BaseBranchName: $(DefaultBranch)
-      RepoOwner: dotnet
-      PROwner: dotnet
-      RepoName: docs
-      PRBranchName: PackageIndexUpdates
-      CommitMsg: "Update package index with latest published versions"
-      PRTitle: "Update package index with latest published versions"
-      PushArgs: -f
-      WorkingDirectory: $(Pipeline.Workspace)/dotnet-docs
-      AuthToken: ''
+# The version update job is disabled while the branding job is iterated on.
+# - job:
+#   displayName: Update Versions
+#   pool:
+#     name: azsdk-pool
+#     demand: ImageOverride -equal ubuntu-24.04
+#
+#   timeoutInMinutes: 360
+#
+#   variables:
+#     AzureSDKClonePath: $(Pipeline.Workspace)/azure-sdk
+#     AzureSDKReleaseNotesClonePath: $(Pipeline.Workspace)/azure-sdk-notes
+#
+#   steps:
+#   - checkout: self
+#     path: azure-sdk
+#
+#   - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+#     parameters:
+#       TokenOwners:
+#         - Azure
+#       AlwaysUseOwnerSuffix: true
+#
+#   - task: PowerShell@2
+#     displayName: Update JavaScript and .NET packages from package managers
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
+#       arguments: >
+#         -language js,dotnet
+#         -updateDeprecated ($${{ parameters.UpdateDeprecated }} -or ((Get-Date).DayOfWeek -eq "Sunday"))
+#     env:
+#       GITHUB_PAT: $(GH_TOKEN_Azure)
+#       NUGET_PAT: $(azure-sdk-nuget-pat)
+#
+#   # NuGet deprecation can outlast the GitHub App token's one-hour lifetime.
+#   - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+#     parameters:
+#       TokenOwners:
+#         - Azure
+#         - MicrosoftDocs
+#
+#   - task: PowerShell@2
+#     displayName: Update packages from package manager
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Query-Azure-Packages.ps1
+#       arguments: >
+#         -language python,cpp,go,rust,java,android
+#     env:
+#       GITHUB_PAT: $(GH_TOKEN_Azure)
+#
+#   - task: PowerShell@2
+#     displayName: Update packages from sdk release data
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Update-Release-Versions.ps1
+#       arguments: >
+#         -github_pat '$(GH_TOKEN_Azure)'
+#
+#   - task: AzureCLI@2
+#     displayName: Update release DevOps work-items
+#     inputs:
+#       azureSubscription: opensource-api-connection
+#       scriptType: pscore
+#       scriptLocation: inlineScript
+#       inlineScript: |
+#         $(AzureSDKClonePath)/eng/scripts/Update-DevOps-WorkItems.ps1 `
+#           -github_pat '$(GH_TOKEN_Azure)'
+#
+#   - pwsh: |
+#       # Some steps, like release notes, require this remote all the time so lets always setup even if there are no changes
+#       git remote add azure-sdk-fork "https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-sdk.git"
+#     displayName: Setup azure-sdk-fork remote
+#     workingDirectory: $(AzureSDKClonePath)
+#
+#   - pwsh: |
+#       $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
+#       echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
+#     displayName: Setup default branch
+#     workingDirectory: $(AzureSDKClonePath)
+#
+#   - pwsh: |
+#       git clone https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-rest-api-specs $(Pipeline.Workspace)/azure-rest-api-specs
+#     displayName: Clone azure-rest-api-specs repo
+#
+#   - task: PowerShell@2
+#     displayName: Update Rest Specs
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Update-Spec-Versions.ps1
+#       arguments: >
+#         -specsRoot $(Pipeline.Workspace)/azure-rest-api-specs/
+#
+#   - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
+#     parameters:
+#       BaseBranchName: $(DefaultBranch)
+#       RepoName: azure-sdk
+#       PROwner: Azure
+#       PRBranchName: PackageVersionUpdates
+#       CommitMsg: "Update package index with latest published versions"
+#       PRTitle: "Update package index with latest published versions"
+#       PushArgs: -f
+#       WorkingDirectory: $(AzureSDKClonePath)
+#       AuthToken: ''
+#
+#   - pwsh: |
+#       gh pr merge $(Submitted.PullRequest.Number) --auto --squash
+#     condition: and(succeeded(), eq(variables['HasChanges'], 'true'))
+#     displayName: Apply AutoMerge to Pull Request
+#     workingDirectory: $(AzureSDKClonePath)
+#     env:
+#       GH_TOKEN: $(GH_TOKEN_Azure)
+#   - template: template/steps/generate-releasenotes.yml
+#
+#   - pwsh: |
+#       git clone https://x-access-token:$(GH_TOKEN_MicrosoftDocs)@github.com/MicrosoftDocs/azure-dev-docs-pr $(Pipeline.Workspace)/azure-dev-docs-pr
+#     displayName: Clone azure-dev-docs-pr repo
+#
+#   - task: PowerShell@2
+#     displayName: Generate all package index markdown files
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Generate-Package-Index.ps1
+#       arguments: >
+#         -outputFolder $(Pipeline.Workspace)/azure-dev-docs-pr/articles/includes/
+#
+#   - pwsh: |
+#       $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
+#       echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
+#     displayName: Setup default branch
+#     workingDirectory: $(Pipeline.Workspace)/azure-dev-docs-pr
+#
+#   - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
+#     parameters:
+#       BaseBranchName: $(DefaultBranch)
+#       RepoOwner: MicrosoftDocs
+#       PROwner: MicrosoftDocs
+#       RepoName: azure-dev-docs-pr
+#       PRBranchName: PackageIndexUpdates
+#       CommitMsg: "Update package index with latest published versions"
+#       PRTitle: "Update package index with latest published versions"
+#       PushArgs: -f
+#       WorkingDirectory: $(Pipeline.Workspace)/azure-dev-docs-pr
+#       AuthToken: ''
+#
+#   - pwsh: |
+#       git clone https://x-access-token:$(GH_TOKEN_Azure)@github.com/Azure/azure-rest-api-specs-pr $(Pipeline.Workspace)/azure-rest-api-specs-pr --branch RPSaaSMaster
+#     displayName: Clone azure-rest-api-specs-pr repo
+#
+#   - task: PowerShell@2
+#     displayName: Update Rest Specs
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Update-Spec-Versions.ps1
+#       arguments: >
+#         -specsRoot $(Pipeline.Workspace)/azure-rest-api-specs-pr/
+#         -mergeWithExisting $true
+#
+#   - pwsh: |
+#       git clone https://github.com/dotnet/docs $(Pipeline.Workspace)/dotnet-docs
+#     displayName: Clone dotnet docs repo
+#
+#   - task: PowerShell@2
+#     displayName: Generate dotnet package index markdown files
+#     inputs:
+#       pwsh: true
+#       filePath: $(AzureSDKClonePath)/eng/scripts/Generate-Package-Index.ps1
+#       arguments: >
+#         -language dotnet
+#         -outputFolder $(Pipeline.Workspace)/dotnet-docs/docs/azure/includes/
+#
+#   - pwsh: |
+#       $defaultBranch = (git remote show origin | Out-String) -replace "(?ms).*HEAD branch: (\w+).*", '$1'
+#       echo "##vso[task.setvariable variable=DefaultBranch]$defaultBranch"
+#     displayName: Setup default branch
+#     workingDirectory: $(Pipeline.Workspace)/dotnet-docs
+#
+#   - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
+#     parameters:
+#       BaseBranchName: $(DefaultBranch)
+#       RepoOwner: dotnet
+#       PROwner: dotnet
+#       RepoName: docs
+#       PRBranchName: PackageIndexUpdates
+#       CommitMsg: "Update package index with latest published versions"
+#       PRTitle: "Update package index with latest published versions"
+#       PushArgs: -f
+#       WorkingDirectory: $(Pipeline.Workspace)/dotnet-docs
+#       AuthToken: ''
