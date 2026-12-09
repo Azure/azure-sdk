@@ -564,4 +564,17 @@ entries:
     Reverse proxies must return links using the client-facing origin. Hostnames with underscores are still accepted.
     - Keep authentication challenges and tokens scoped to their origin and preserve request-specific claims across retries.
   GroupId: com.azure
+- Name: com.azure+azure-storage-blob-cryptography
+  Version: 12.36.3
+  DisplayName: Storage - Blobs Cryptography
+  ServiceName: Storage
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-storage-blob-cryptography_12.36.3/sdk/storage/azure-storage-blob-cryptography/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    - Fixed a bug where `requiresEncryption(true)` was not enforced for ranged downloads, `openInputStream`, and
+    `downloadToFile` on `EncryptedBlobClient` and `EncryptedBlobAsyncClient`. These downloads now throw an
+    `IllegalStateException` when the downloaded data is not encrypted, matching full-blob downloads.
+  GroupId: com.azure
 
