@@ -624,4 +624,48 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-netapp_19.1.0/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
   ChangelogContent: ""
+- Name: azure-ai-projects
+  Version: 2.12.0
+  DisplayName: AI Projects
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    Breaking changes in beta methods:
+
+    * Moved `.beta.skills` to `.skills`, and renamed `BetaSkillsOperations` to `SkillsOperations`.
+
+    #### Features Added
+
+    * Skills are generally available through `.skills`.
+    * Added preview `.agents.get_authorization()`, `.agents.grant_authorization()`, and `.agents.revoke_authorization()` for managing the calling user's authorization of an OAuth2 project connection that an agent uses, with `ConnectionAuthorization` and `ConnectionAuthorizationStatus`. These methods send the required `Foundry-Features: ConnectionAuthorizations=V1Preview` header, and the service accepts only a user token issued for the agent's Blueprint.
+    * Added `.agents.unpublish_from_microsoft365()` for unpublishing an agent from Microsoft 365 and Microsoft Teams.
+    * Added preview egress credential rules for hosted agents through optional `HostedAgentDefinition.egress_policy` and `EgressPolicy`, with `EntraCredentialRule`, `EntraWildcardCredentialRule`, and `ConnectionCredentialRule`, and the supporting `CredentialDestination`, `CredentialHeader`, `CredentialMatch`, `CredentialHeaderType`, `CredentialRuleIdentity`, `CredentialRuleMode`, and `CredentialRuleType` models.
+    * Added the `AccessBoundaryAuthorizationScheme` agent endpoint authorization scheme and `AgentEndpointAuthorizationSchemeType.ACCESS_BOUNDARY`, with `ReadAccessPolicy` and `ReadAccessResponder`, for authorizing inbound Activity Protocol messages to an Autopilot.
+    * Added optional `ImageGenTool.complexity`, `ImageGenTool.frame_count`, `ImageGenTool.frame_duration_ms`, and `ImageGenTool.svg` properties for image planning effort and GIF and SVG output, with `ReasoningEffortEnum`, `SvgParam`, and `SvgReasoningParam`.
+    * Added optional `simulator_type` on `UserConversationSimulationConfiguration` and `UserConversationSimulationDefaultConfiguration`, with `UserConversationSimulationSimulatorType`, for selecting the default or adversarial user simulator.
+    * Added optional `ResponseUsageInputTokensDetails.cache_write_tokens_details` and `CacheWriteTokensDetails`, which report the input tokens written to the cache by retention period.
+    * Added optional `safety_identifier` on `LiveSessionCreateParams` and `VoiceAgentLiveSessionResource`.
+    * Added the `RealtimeServerEventOutputAudioBufferStarted` and `RealtimeServerEventOutputAudioBufferStopped` realtime server events, which are emitted only for WebRTC and SIP connections.
+- Name: azure-monitor-opentelemetry-exporter
+  Version: 1.0.0b61
+  DisplayName: OpenTelemetry Exporter
+  ServiceName: Monitor
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-monitor-opentelemetry-exporter_1.0.0b61/sdk/monitor/azure-monitor-opentelemetry-exporter/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    - On Windows, offline retries no longer work under `%ProgramData%` with its default permissions, even when the cache itself is private. Before upgrading, let pending retries drain and set `storage_directory` to a private path outside `%ProgramData%`. Live export is unaffected.
+    ([#50206](https://github.com/Azure/azure-sdk-for-python/pull/50206))
+
+    #### Bugs Fixed
+    - Validate Live Metrics redirect destinations
+    ([#50205](https://github.com/Azure/azure-sdk-for-python/pull/50205))
+    - The exporter now checks the full retry storage path and uses the verified directory for disk operations. If the directory is unsafe or replaced, live export continues without disk-backed retries.
+    ([#50206](https://github.com/Azure/azure-sdk-for-python/pull/50206))
 
