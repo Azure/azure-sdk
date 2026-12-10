@@ -815,4 +815,94 @@ entries:
     #### Bugs Fixed
 
     - Fix trigger routing for hub and event names containing periods.
+- Name: Azure.Security.KeyVault.Administration
+  Version: 4.9.0
+  DisplayName: Key Vault - Administration
+  ServiceName: Key Vault
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Security.KeyVault.Administration_4.9.0/sdk/keyvault/Azure.Security.KeyVault.Administration/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added support for service version `2026-04-01`.
+    - (From 4.9.0-beta.1) Added `KeyVaultEkmClient` to support External Key Management operations: `GetEkmConnection`, `CreateEkmConnection`, `UpdateEkmConnection`, `DeleteEkmConnection`, `GetEkmCertificate` and `CheckEkmConnection` (and their async counterparts).
+    - (From 4.9.0-beta.1) Added the `KeyVaultEkmConnection`, `EkmProxyClientCertificateInfo` and `EkmProxyInfo` models supporting the EKM client.
+
+    #### Breaking Changes
+
+    > These changes do not impact the API of stable versions such as 4.8.2. Only code written against a 4.9.0 beta version (4.9.0-beta.1 through 4.9.0-beta.5) may be affected.
+
+    - Removed `KeyVaultAdministrationClientOptions.ServiceVersion.V2026_01_01_Preview`; use `V2026_04_01` instead.
+    - Removed `KeyVaultAdministrationClientOptions.ServiceVersion.V2026_07_01_Preview`, the default service version in 4.9.0-beta.4 and 4.9.0-beta.5; use `V2026_04_01` instead.
+    - Removed the `KeyVaultEkmConnection(string, IEnumerable<byte[]>)` constructor; use `KeyVaultEkmConnection(string, IEnumerable<BinaryData>)` with `BinaryData.FromBytes` instead.
+    - Removed External Key Manager (EKM) proxy private endpoint support added in 4.9.0-beta.4, including the `CreateEkmPrivateEndpoint`, `GetEkmPrivateEndpoint`, `GetEkmPrivateEndpoints`, `DeleteEkmPrivateEndpoint`, and `GetEkmPrivateEndpointOperationStatus` methods (and their async counterparts) in `KeyVaultEkmClient`, the `KeyVaultEkmPrivateEndpoint*` models, the `KeyVaultEkmConnectivityMode` type, and the `KeyVaultEkmConnection.ConnectivityMode` property.
+    - Removed `IDisposable` and the `Dispose()` methods from `KeyVaultAccessControlClient`, `KeyVaultBackupClient`, `KeyVaultEkmClient`, and `KeyVaultSettingsClient`, added in 4.9.0-beta.3.
+    - Removed support for Proof-of-Possession (PoP) token binding in the Key Vault authentication policy, added in 4.9.0-beta.2.
+    - Renamed `KeyVaultEkmClientSettings.VaultBaseUrl` to `VaultUri`. The `KeyVaultEkmClient` configuration key is now `VaultUri` instead of `VaultBaseUrl`.
+
+    #### Bugs Fixed
+
+    - Fixed `KeyVaultEkmClient(KeyVaultEkmClientSettings)`, added in 4.9.0-beta.1, never authenticating requests. The client ignored `KeyVaultEkmClientSettings.CredentialProvider` and was built without the Key Vault authentication policy. The constructor now uses the configured credential and throws an `ArgumentNullException` if no credential is configured.
+    - Fixed an issue in the challenge-based authentication policy where a cached authentication challenge accepted with challenge resource verification disabled could be reused by a separate default-strict client without revalidating the challenge resource.
+    - Improved authentication challenge resource validation.
+    - (From 4.9.0-beta.3) Fixed a `NullReferenceException` in the challenge-based authentication policy that could occur when a Continuous Access Evaluation (CAE) claims challenge was received for an authority that had not yet been cached.
+- Name: Azure.Security.KeyVault.Keys
+  Version: 4.11.0
+  DisplayName: Key Vault - Keys
+  ServiceName: Key Vault
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Security.KeyVault.Keys_4.11.0/sdk/keyvault/Azure.Security.KeyVault.Keys/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added support for service version `2026-04-01`.
+    - (From 4.11.0-beta.1) Added the `ExternalKey` and `CreateExternalKeyOptions` models, the `KeyProperties.ExternalKey` property, and the new methods `CreateExternalKey` and `CreateExternalKeyAsync` in `KeyClient` for registering a Key Vault key whose material is held in an external HSM.
+    - (From 4.11.0-beta.3) Added the `SecureWrapKey` and `SecureUnwrapKey` methods (and their async counterparts) to `CryptographyClient` for secure wrap/unwrap operations on Managed HSM keys ([#60933](https://github.com/Azure/azure-sdk-for-net/pull/60933)).
+    - (From 4.11.0-beta.3) Added the `SecureKeyWrapAlgorithm` type, listing the algorithms supported by the secure wrap/unwrap operations.
+    - (From 4.11.0-beta.3) Added the `SecureWrapResult` and `SecureUnwrapResult` model classes wrapping the results of `SecureWrapKey` and `SecureUnwrapKey`, respectively.
+    - (From 4.11.0-beta.3) Added the `SecureWrapKey` and `SecureUnwrapKey` values to `KeyOperation`.
+
+    #### Breaking Changes
+
+    > These changes do not impact the API of stable versions such as 4.10.2. Only code written against a 4.11.0 beta version (4.11.0-beta.1 through 4.11.0-beta.6) may be affected.
+
+    - Removed `KeyClientOptions.ServiceVersion.V2026_01_01_Preview` and `CryptographyClientOptions.ServiceVersion.V2026_01_01_Preview`; use `V2026_04_01` instead.
+    - Removed `KeyClientOptions.ServiceVersion.V2026_07_01_Preview` and `CryptographyClientOptions.ServiceVersion.V2026_07_01_Preview`, the default service version in 4.11.0-beta.5 and 4.11.0-beta.6; use `V2026_04_01` instead.
+    - Removed support for Algorithm Key Pair (AKP) keys added in 4.11.0-beta.5, including the `KeyType.Akp` and `KeyType.AkpHsm` key types, the `AkpAlgorithm` type, the `CreateAkpKeyOptions` model, the `CreateAkpKey` and `CreateAkpKeyAsync` methods in `KeyClient`, and the `Algorithm` and `Pub` properties of `JsonWebKey`.
+    - Removed the `MLDsaSignOptions` and `MLDsaVerifyOptions` models, and the `Sign`, `SignAsync`, `Verify`, and `VerifyAsync` overloads in `CryptographyClient` that accept them.
+    - Removed `IDisposable` and the `Dispose()` methods from `KeyClient`, `CryptographyClient`, and `KeyResolver`, added in 4.11.0-beta.4.
+    - Removed support for Proof-of-Possession (PoP) token binding in the Key Vault authentication policy, added in 4.11.0-beta.2.
+
+    #### Bugs Fixed
+
+    - Fixed an issue in the challenge-based authentication policy where a cached authentication challenge accepted with challenge resource verification disabled could be reused by a separate default-strict client without revalidating the challenge resource.
+    - Improved authentication challenge resource validation.
+    - (From 4.11.0-beta.4) Fixed a `NullReferenceException` in the challenge-based authentication policy that could occur when a Continuous Access Evaluation (CAE) claims challenge was received for an authority that had not yet been cached.
+    - (From 4.11.0-beta.4) Fixed an issue in the challenge-based authentication policy where a cached authentication challenge, and the access token acquired for it, could be reused for a request to a different Key Vault or Managed HSM endpoint. The policy now resolves the challenge per request endpoint, ensuring a token acquired for one vault is never attached to a request to another.
+- Name: Azure.ResourceManager.NetworkSecurity
+  Version: 1.0.0-beta.2
+  DisplayName: Resource Management - Network Security
+  ServiceName: Network Security
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.ApplicationInsights
+  Version: 1.2.0-beta.1
+  DisplayName: Resource Management - Application Insights
+  ServiceName: Application Insights
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.ApplicationInsights_1.2.0-beta.1/sdk/applicationinsights/Azure.ResourceManager.ApplicationInsights/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.HorizonDB
+  Version: 1.0.0-beta.3
+  DisplayName: Resource Management - HorizonDB
+  ServiceName: HorizonDB
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.HorizonDB_1.0.0-beta.3/sdk/horizondb/Azure.ResourceManager.HorizonDB/CHANGELOG.md
+  ChangelogContent: ""
 
