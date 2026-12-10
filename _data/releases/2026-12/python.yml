@@ -608,4 +608,12 @@ entries:
     #### Bugs Fixed
 
     - Pinned `azure-appconfiguration` to `1.11.0b1` to prevent installation with SDK versions that do not export the required preview `FeatureFlag` and `FeatureFlagClient` types. The pin must be updated explicitly when adopting a newer SDK preview, preventing stable releases that omit these APIs from causing an import error.
+- Name: azure-mgmt-containerinstance
+  Version: 12.0.0
+  DisplayName: Resource Management - Container Instances
+  ServiceName: Container Instances
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-containerinstance_12.0.0/sdk/containerinstance/azure-mgmt-containerinstance/CHANGELOG.md
+  ChangelogContent: ""
 
