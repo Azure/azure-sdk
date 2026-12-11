@@ -218,4 +218,454 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-netapp_19.0.0/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
   ChangelogContent: ""
+- Name: azure-mgmt-network
+  Version: 33.2.0
+  DisplayName: Resource Management - Network
+  ServiceName: Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-network_33.2.0/sdk/network/azure-mgmt-network/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-search
+  Version: 10.0.0
+  DisplayName: Resource Management - Azure AI Search
+  ServiceName: Search
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-search_10.0.0/sdk/search/azure-mgmt-search/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-containerregistry
+  Version: 16.0.0
+  DisplayName: Resource Management - Container Registry
+  ServiceName: Container Registry
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-containerregistry_16.0.0/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-cosmosdb
+  Version: 10.1.0
+  DisplayName: Resource Management - Cosmos DB
+  ServiceName: Cosmos DB
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-cosmosdb_10.1.0/sdk/cosmos/azure-mgmt-cosmosdb/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-applicationinsights
+  Version: 5.0.0b3
+  DisplayName: Resource Management - Application Insights
+  ServiceName: Application Insights
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-applicationinsights_5.0.0b3/sdk/applicationinsights/azure-mgmt-applicationinsights/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-netapp
+  Version: 19.1.0b1
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-netapp_19.1.0b1/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-networksecurity
+  Version: 1.0.0b2
+  DisplayName: Resource Management - Network Security
+  ServiceName: Network Security
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-networksecurity_1.0.0b2/sdk/networksecurity/azure-mgmt-networksecurity/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-servicebus
+  Version: 10.1.0b1
+  DisplayName: Resource Management - Service Bus
+  ServiceName: Service Bus
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-servicebus_10.1.0b1/sdk/servicebus/azure-mgmt-servicebus/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-consumption
+  Version: 11.1.0
+  DisplayName: Resource Management - Consumption
+  ServiceName: Consumption
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-consumption_11.1.0/sdk/consumption/azure-mgmt-consumption/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-servicefabricmanagedclusters
+  Version: 3.1.0b3
+  DisplayName: Resource Management - Service Fabric Managed Clusters
+  ServiceName: Service Fabric
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-servicefabricmanagedclusters_3.1.0b3/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-monitor-opentelemetry-exporter
+  Version: 1.0.0b60
+  DisplayName: OpenTelemetry Exporter
+  ServiceName: Monitor
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-monitor-opentelemetry-exporter_1.0.0b60/sdk/monitor/azure-monitor-opentelemetry-exporter/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+    - Align experimental feature bits with shared bitmap
+    ([49967](https://github.com/Azure/azure-sdk-for-python/pull/49967))
+    - Track accepted experimental feature opt-ins through existing Statsbeat feature metrics.
+    ([49964](https://github.com/Azure/azure-sdk-for-python/pull/49964))
+    - Add actionable multi-endpoint routing diagnostics
+    for invalid routing attributes, export/storage failures, retention evictions,
+    and capacity limits, without including sensitive routing or telemetry values.
+    ([#49946](https://github.com/Azure/azure-sdk-for-python/pull/49946))
+
+    #### Bugs Fixed
+
+    - Fixed undercounting of trace-sampled logs by exporting their sampling percentage without consuming a log attribute slot.
+    ([#50089](https://github.com/Azure/azure-sdk-for-python/pull/50089))
+    - Avoid eager multi-endpoint routed-client creation and limit temporary clients to one per
+    exporter, including concurrent exports. Single-endpoint and offline-storage behavior are unchanged.
+    ([#50130](https://github.com/Azure/azure-sdk-for-python/pull/50130))
+    - Count retained routed-storage partitions across exporter lifetimes before admitting new ones.
+    Reuse existing partitions at capacity and use non-persisting overflow without deleting pending batches.
+    Coordination is process-local; single-endpoint storage behavior is unchanged.
+    ([#50140](https://github.com/Azure/azure-sdk-for-python/pull/50140))
+    - Fixed Statsbeat routing after accepted ingestion redirects so EU SDK statistics use the EU destination, including Germany North, without resetting metric collection. Preserve OneSettings destination overrides and keep collection and export on the same route.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+    - Allow Statsbeat configurations with an unknown region to apply OneSettings defaults and resume collection after being re-enabled.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+    - Allowed ingestion redirects across trusted Azure Monitor domain suffixes within the same cloud.
+    ([#49971](https://github.com/Azure/azure-sdk-for-python/pull/49971))
+- Name: azure-batch
+  Version: 16.0.0
+  DisplayName: Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-batch_16.0.0/sdk/batch/azure-batch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed `begin_terminate_job` raising `ValueError` when options are omitted or an empty options model is supplied, by incorporating the updated generator's optional-body content-type handling.
+    - Made `BatchJobTerminateOptions`, `BatchNodeDeallocateOptions`, `BatchNodeRebootOptions`, `BatchNodeReimageOptions`, and their operation enums available through `azure.batch.models`. Updated synchronous and asynchronous operation annotations and documentation to use public model names.
+
+    #### Features Added
+
+    - Added hardware profiles and virtual machine SKU allocation strategies for pools.
+    - Added availability-zone allocation and resiliency policies for pools.
+
+    #### Breaking Changes
+
+    - Removed `BatchClient.list_pool_usage_metrics` and its asynchronous counterpart, along with the `BatchPoolUsageMetrics` and `BatchPoolUsageStatistics` models, to align with service API version `2026-10-01`.
+    - Removed `BatchPoolStatistics.usage_statistics`.
+    - Removed `RETAINED_DATA` from `BatchNodeDeallocationOption`, `BatchNodeDeallocateOption`, `BatchNodeRebootKind`, and `BatchNodeReimageOption`. Upload task data to Azure Storage and use `TASK_COMPLETION` instead. `TASK_COMPLETION` waits for tasks to finish, but does not wait for their data retention periods to expire.
+    - Dropped support for Python 3.9. Python 3.10 or later is required.
+- Name: azure-ai-finetuningsessions
+  Version: 1.0.0b3
+  DisplayName: AI Fine-Tuning Sessions
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-finetuningsessions_1.0.0b3/sdk/ai/azure-ai-finetuningsessions/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Preserve completion-feed cursor progress across reconnects, honor bounded server retry hints, and recover missed notifications through sparse result retrieval.
+    - Drain completion observers during client shutdown and let idle streams finish their bounded window so newly submitted sampling work can reuse the stream.
+    - Preserve normal synchronous sampling submission and result timeouts when completion feeds are enabled. If a close call times out, finish the shared cleanup after the workers drain.
+    - Report the canonical session ID on sampling submission and result errors without changing request routing or retry behavior.
+    - Report cumulative final sampling-call totals per client/session across reconnects and idle periods, rather than resetting counts or counting notifications and retry attempts.
+    - Preserve typed terminal errors and canonical session identifiers when session close fails, including `engine_dead` and `worker_crashed` HTTP 409 responses. Conflicting, malformed, or nonterminal codes and generic busy/deadline messages remain HTTP errors rather than being inferred as engine death.
+
+    #### Features Added
+
+    - Add capability-negotiated completion-feed observation for synchronous and asynchronous convenience sampling. Notifications trigger authoritative result retrieval; services and sessions without exact enablement retain legacy polling.
+    - Add the async-only `connection_pool_limit` client option to size the default connection pool without changing sampling concurrency or caller-supplied transports.
+    - Expose checkpoint save status, typed `CheckpointPublicationState`, publication requirements, and deployment eligibility when returned by the service.
+    - Add experimental native TIS loss, including reference-based text-only training, with an experimental warning when selected.
+    - Add explicitly opted-in native score centering, decode-time sampling head capture, multidimensional tensor shapes, and head/provenance metadata. These require compatible service support and do not enable service capabilities.
+
+    #### Breaking Changes
+
+    - `Checkpoint.time` can be `None` for pending or failed checkpoint saves. Handle missing completion timestamps before formatting, comparing, or sorting checkpoints. Completed saves retain their timestamps.
+- Name: azure-mgmt-batch
+  Version: 20.0.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-batch_20.0.0/sdk/batch/azure-mgmt-batch/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-agentserver-core
+  Version: 2.4.0b1
+  DisplayName: AI Agent Server - Core
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-core_2.4.0b1/sdk/agentserver/azure-ai-agentserver-core/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Omit exception details from streaming and HTTP invocation error telemetry when
+    sensitive-data capture is disabled. Use Core's configured capture policy when
+    available, with an environment-variable fallback for older Core versions.
+    - Track task identity throughout inline start/run claims and positional active-
+    run lookup, preventing recovery from dispatching work before claim registration.
+    - Coordinate same-task producers across lease claims and worker registration,
+    preventing duplicate execution when inline lookup follows a committed recovery
+    claim whose provider response is still pending. Nested calls from the same
+    producer remain reentrant, and cancelled waiters release their admission.
+    - Unpublish incompatible prepared task runtimes before failed or cancelled
+    restore configuration rollback, even when no workers started, preventing
+    subsequent submissions from using the failed provider or session binding.
+    - Interrupt blocked recovery reads when shutdown begins, so admission can drain
+    before scanner cancellation while accepted creates and claims settle safely.
+    Host shutdown signals an activating manager before waiting for the serialized
+    manager lock, so a blocked after-restore recovery read cannot stall cleanup.
+    - Wait for cancelled task workers during host teardown while a restore rollback is
+    still pending, so their async cleanup cannot observe session or provider
+    configuration reverted underneath it. Preserve unfinished records and inputs
+    before shutdown wakes workers, so a failed restore can recover them on retry.
+    Ordinary shutdown otherwise stays non-joining.
+    - Keep the lease instance consistent with live task workers and accepted
+    submissions across compatible in-place restores with a new restore ID.
+    Idle runtimes without owned task work still rotate their lease instance.
+    - Validate live provider overrides before publishing restored configuration or
+    rotating lease identity, and defer accepted task callers cancelled during
+    initial watchdog setup before their handlers start.
+    - Reject live session GUID changes before rotating lease identity, prevent
+    steering dispatch across shutdown bookkeeping, and defer queued/promoted
+    steering callers without removing their recoverable inputs.
+    - Include agent identity and the resolved default task directory in runtime
+    compatibility, preventing rollback from retaining incompatible lease owners
+    or providers rooted in an overridden home directory.
+    - Close task admission during manager shutdown and settle accepted submissions
+    before worker snapshots, preventing cancellation cleanup from launching
+    untracked child tasks.
+    - Quiesce failed-restore workers before provider configuration rollback even
+    when the session ID/GUID is unchanged, preserving their original task records
+    and allowing retries with omitted provider overrides.
+    - Rebuild inactive task providers when hydrated configuration changes, and
+    recreate disposed runtimes for cached restore requests without replaying
+    completed application callbacks.
+    - Preserve sanitized lifecycle error responses when required restore cleanup
+    fails, retaining pending rollback state for retry.
+    - Preserve environment and configuration rollback snapshots across failed
+    restore cleanup retries so sparse overrides retain the captured baseline.
+    - Retry interrupted restore rollback cleanup before activating a replacement
+    TaskManager, retaining queued-input reconciliation handles across transient
+    storage failures.
+    - Reset task startup admission when reusing a host across sequential lifespans.
+    - Reconcile interrupted steering transitions before restore rollback completes,
+    retaining queued work as recoverable without dispatching a new turn.
+    - Preserve unfinished task records and saved inputs when failed restore
+    activation stops workers before rolling back session configuration.
+    - Keep the lease instance stable on same-restore retries, retain worker and
+    lease handles until workers finish, and defer steering execution during
+    rollback while keeping queued input eligible for recovery.
+    - Close internally created hosted task providers and their credentials before
+    discarding a stopped TaskManager after failed restores or inactive provider
+    replacement, keeping the manager for a cleanup retry if the close fails.
+    Ordinary host shutdown closes after cancelled workers finish. Injected
+    providers remain caller-owned.
+    - Let handlers start during the ordinary shutdown grace period so they can defer
+    with `ctx.exit_for_recovery()`, instead of cancelling retried or accepted work
+    before dispatch and deleting one-shot records. Rollback cleanup still retains
+    that work without dispatching it.
+    - Release the lease of a steering input staged during ordinary shutdown, making
+    it recoverable without waiting for lease expiry.
+
+    #### Features Added
+
+    - Apply protocol-specific runtime requirements to deferred snapshot activation,
+    preserving independent Invocations/Responses opt-in and owning-host recovery
+    callback bindings.
+    - Allow decorated task submission inside `after_restore_handler`, preparing the
+    session-bound TaskManager before the callback and starting automatic recovery
+    only after application dependencies are ready.
+    - Separate process-side task registration from session-bound task activation.
+    `FOUNDRY_MEMORY_SNAPSHOT_ENABLED=true` defers enabled tasks during capture until
+    after-restore; absent or false keeps ordinary cold startup. Resilience opt-out
+    remains disabled for both initialization paths. Preserve
+    best-effort recovery, checkpoint initialization phases by restore ID, wait for
+    owned workers to stop before incompatible configuration rollback, and stop
+    managers created after startup at shutdown.
+- Name: azure-ai-agentserver-responses
+  Version: 2.5.0b1
+  DisplayName: AI Agent Server - Responses
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-responses_2.5.0b1/sdk/agentserver/azure-ai-agentserver-responses/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Remove the exact caller-scoped runtime record when deferred resilient-task
+    activation fails, rather than retaining an execution that never started.
+- Name: azure-ai-agentserver-invocations
+  Version: 1.4.0b1
+  DisplayName: AI Agent Server - Invocations
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-invocations_1.4.0b1/sdk/agentserver/azure-ai-agentserver-invocations/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Omit exception details from streaming and HTTP invocation error telemetry when
+    sensitive-data capture is disabled. Use Core's configured capture policy when
+    available, with an environment-variable fallback for older Core versions.
+- Name: azure-mgmt-digitalassets
+  Version: 1.0.0b1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-digitalassets_1.0.0b1/sdk/digitalassets/azure-mgmt-digitalassets/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-storage-queue
+  Version: 12.18.2
+  DisplayName: Storage - Queues
+  ServiceName: Storage
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-storage-queue_12.18.2/sdk/storage/azure-storage-queue/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    - Fixed an issue where `update_message` could replace encrypted message content with plaintext when no key-encryption-key was configured. Trying to update an encrypted message without a key-encryption-key will now raise an error.
+- Name: azure-mgmt-mongocluster
+  Version: 1.4.0b1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-mongocluster_1.4.0b1/sdk/mongocluster/azure-mgmt-mongocluster/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-appnetwork
+  Version: 1.0.0
+  DisplayName: Resource Management - App Network
+  ServiceName: App Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-appnetwork_1.0.0/sdk/appnetwork/azure-mgmt-appnetwork/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-resourcehealth
+  Version: 1.1.0
+  DisplayName: Resource Management - Resource Health
+  ServiceName: Resource Health
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-resourcehealth_1.1.0/sdk/resourcehealth/azure-mgmt-resourcehealth/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-computeworkloadmanager
+  Version: 1.0.0b3
+  DisplayName: Resource Management - Compute Workload Manager
+  ServiceName: Compute Workload Manager
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-computeworkloadmanager_1.0.0b3/sdk/compute/azure-mgmt-computeworkloadmanager/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-compute-bulkaction
+  Version: 1.0.0
+  DisplayName: Resource Management - Compute Bulk Actions
+  ServiceName: Compute Bulk Actions
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-compute-bulkaction_1.0.0/sdk/compute/azure-mgmt-compute-bulkaction/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-dataprotection
+  Version: 2.3.0
+  DisplayName: Resource Management - Data Protection
+  ServiceName: Data Protection
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-dataprotection_2.3.0/sdk/dataprotection/azure-mgmt-dataprotection/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-compute
+  Version: 39.1.0
+  DisplayName: Resource Management - Compute
+  ServiceName: Compute
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-compute_39.1.0/sdk/compute/azure-mgmt-compute/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-appconfiguration
+  Version: 1.11.0b1
+  DisplayName: App Configuration
+  ServiceName: App Configuration
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-appconfiguration_1.11.0b1/sdk/appconfiguration/azure-appconfiguration/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Incorporated the Microsoft Entra ID authentication audience inference fixes from versions `1.10.0` and `1.10.1` while retaining preview feature flag support.
+- Name: azure-appconfiguration-provider
+  Version: 2.6.0b2
+  DisplayName: App Configuration Provider
+  ServiceName: App Configuration
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-appconfiguration-provider_2.6.0b2/sdk/appconfiguration/azure-appconfiguration-provider/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Pinned `azure-appconfiguration` to `1.11.0b1` to prevent installation with SDK versions that do not export the required preview `FeatureFlag` and `FeatureFlagClient` types. The pin must be updated explicitly when adopting a newer SDK preview, preventing stable releases that omit these APIs from causing an import error.
+- Name: azure-mgmt-containerinstance
+  Version: 12.0.0
+  DisplayName: Resource Management - Container Instances
+  ServiceName: Container Instances
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-containerinstance_12.0.0/sdk/containerinstance/azure-mgmt-containerinstance/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-netapp
+  Version: 19.1.0
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-netapp_19.1.0/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-projects
+  Version: 2.12.0
+  DisplayName: AI Projects
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    Breaking changes in beta methods:
+
+    * Moved `.beta.skills` to `.skills`, and renamed `BetaSkillsOperations` to `SkillsOperations`.
+
+    #### Features Added
+
+    * Skills are generally available through `.skills`.
+    * Added preview `.agents.get_authorization()`, `.agents.grant_authorization()`, and `.agents.revoke_authorization()` for managing the calling user's authorization of an OAuth2 project connection that an agent uses, with `ConnectionAuthorization` and `ConnectionAuthorizationStatus`. These methods send the required `Foundry-Features: ConnectionAuthorizations=V1Preview` header, and the service accepts only a user token issued for the agent's Blueprint.
+    * Added `.agents.unpublish_from_microsoft365()` for unpublishing an agent from Microsoft 365 and Microsoft Teams.
+    * Added preview egress credential rules for hosted agents through optional `HostedAgentDefinition.egress_policy` and `EgressPolicy`, with `EntraCredentialRule`, `EntraWildcardCredentialRule`, and `ConnectionCredentialRule`, and the supporting `CredentialDestination`, `CredentialHeader`, `CredentialMatch`, `CredentialHeaderType`, `CredentialRuleIdentity`, `CredentialRuleMode`, and `CredentialRuleType` models.
+    * Added the `AccessBoundaryAuthorizationScheme` agent endpoint authorization scheme and `AgentEndpointAuthorizationSchemeType.ACCESS_BOUNDARY`, with `ReadAccessPolicy` and `ReadAccessResponder`, for authorizing inbound Activity Protocol messages to an Autopilot.
+    * Added optional `ImageGenTool.complexity`, `ImageGenTool.frame_count`, `ImageGenTool.frame_duration_ms`, and `ImageGenTool.svg` properties for image planning effort and GIF and SVG output, with `ReasoningEffortEnum`, `SvgParam`, and `SvgReasoningParam`.
+    * Added optional `simulator_type` on `UserConversationSimulationConfiguration` and `UserConversationSimulationDefaultConfiguration`, with `UserConversationSimulationSimulatorType`, for selecting the default or adversarial user simulator.
+    * Added optional `ResponseUsageInputTokensDetails.cache_write_tokens_details` and `CacheWriteTokensDetails`, which report the input tokens written to the cache by retention period.
+    * Added optional `safety_identifier` on `LiveSessionCreateParams` and `VoiceAgentLiveSessionResource`.
+    * Added the `RealtimeServerEventOutputAudioBufferStarted` and `RealtimeServerEventOutputAudioBufferStopped` realtime server events, which are emitted only for WebRTC and SIP connections.
+- Name: azure-monitor-opentelemetry-exporter
+  Version: 1.0.0b61
+  DisplayName: OpenTelemetry Exporter
+  ServiceName: Monitor
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-monitor-opentelemetry-exporter_1.0.0b61/sdk/monitor/azure-monitor-opentelemetry-exporter/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    - On Windows, offline retries no longer work under `%ProgramData%` with its default permissions, even when the cache itself is private. Before upgrading, let pending retries drain and set `storage_directory` to a private path outside `%ProgramData%`. Live export is unaffected.
+    ([#50206](https://github.com/Azure/azure-sdk-for-python/pull/50206))
+
+    #### Bugs Fixed
+    - Validate Live Metrics redirect destinations
+    ([#50205](https://github.com/Azure/azure-sdk-for-python/pull/50205))
+    - The exporter now checks the full retry storage path and uses the verified directory for disk operations. If the directory is unsafe or replaced, live export continues without disk-backed retries.
+    ([#50206](https://github.com/Azure/azure-sdk-for-python/pull/50206))
 
