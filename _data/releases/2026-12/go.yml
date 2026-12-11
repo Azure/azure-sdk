@@ -317,4 +317,33 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/appnetwork/armappnetwork/v1.0.0/sdk/resourcemanager/appnetwork/armappnetwork/CHANGELOG.md
   ChangelogContent: ""
+- Name: sdk/resourcemanager/batch/armbatch
+  Version: 5.0.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/batch/armbatch/v5.0.0/sdk/resourcemanager/batch/armbatch/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/data/azappconfig
+  Version: 2.3.2
+  DisplayName: App Configuration
+  ServiceName: App Configuration
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/data/azappconfig/v2.3.2/sdk/data/azappconfig/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    * `NewListSettingsPager` and `NewListRevisionsPager` now send `SettingSelector.AcceptDateTime` as the `Accept-Datetime` header instead of the `after` query parameter. `NewCheckSettingsPager` and `NewListSettingsForSnapshotPager` now send it on every page, and pagers follow only `rel="next"` links ([#27980](https://github.com/Azure/azure-sdk-for-go/issues/27980)).
+- Name: sdk/batch/azbatch
+  Version: 1.0.0
+  DisplayName: Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/batch/azbatch/v1.0.0/sdk/batch/azbatch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+    - Initial stable release of the Azure Batch client module for Go.
 
