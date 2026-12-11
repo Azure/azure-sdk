@@ -640,4 +640,51 @@ entries:
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-containerinstance_2.56.0/sdk/containerinstance/azure-resourcemanager-containerinstance/CHANGELOG.md
   ChangelogContent: ""
   GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-ai-agents
+  Version: 2.11.0
+  DisplayName: AI Agents
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-ai-agents_2.11.0/sdk/ai/azure-ai-agents/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `unpublishAgentFromMicrosoft365` on `AgentsClient` and `AgentsAsyncClient` to remove a published agent from
+    Microsoft 365.
+    - Added preview hosted-agent egress credential rules through `HostedAgentDefinition.setEgressPolicy(...)` and related
+    policy and credential-rule models.
+    - Added preview inbound access-boundary authorization for Microsoft 365 digital workers through
+    `AccessBoundaryAuthorizationScheme` and read-access policy models.
+    - Added `ImageGenTool` options for GIF frame count and `Duration`-typed frame duration, SVG settings, and image
+    complexity, along with new `ImageGenToolModel` values for `gpt-image-2.6` and `chatgpt-image-latest`.
+    - Added `UserConversationSimulationSimulatorType` for default and adversarial user simulation, and cache-write
+    retention details in `ResponseUsageInputTokensDetails`.
+    - Promoted the base `VoiceAgentSubagentConfiguration` from preview; inline subagents remain preview.
+  GroupId: com.azure
+- Name: com.azure+azure-ai-projects
+  Version: 2.11.0
+  DisplayName: AI Projects
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-ai-projects_2.11.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Promoted skill management to GA through `SkillsClient` and `SkillsAsyncClient`, built directly with
+    `AIProjectClientBuilder.buildSkillsClient()` and `buildSkillsAsyncClient()`. Skill requests no longer require a
+    preview feature header.
+    - Promoted `PromptBasedEvaluatorDefinition` and `EndpointBasedEvaluatorDefinition` out of class-level preview.
+    `EndpointBasedEvaluatorDefinition.getSchemaVersion()` and `setSchemaVersion(...)` remain preview.
+    - Added `UserConversationSimulationSimulatorType` to default user-conversation simulation configuration for
+    default or adversarial simulated users.
+
+    #### Breaking Changes
+
+    - Removed `BetaSkillsClient`, `BetaSkillsAsyncClient`, and their beta-builder methods. Use `SkillsClient` and
+    `SkillsAsyncClient` directly; `allowPreview(true)` is not needed for skill operations.
+    - Removed `SkillInlineContent.getAllowedTools()` and `setAllowedTools(...)`; the service no longer supports
+    `allowed_tools` on inline skill content.
+  GroupId: com.azure
 
