@@ -449,4 +449,37 @@ entries:
     - Report unexpected Realtime WebSocket error closes in browsers instead of silently ending event iteration. [#40832](https://github.com/Azure/azure-sdk-for-js/pull/40832)
     - Allow `sendResponseItem()`, `sendToolOutput()`, and `requestResponse()` on GPT Live sessions with Foundry-managed agent delegation. Foundry handles these commands in managed sessions, so the client no longer rejects function results for the managed agent's local tools or typed user input. Client delegation still rejects them. [#40837](https://github.com/Azure/azure-sdk-for-js/pull/40837)
     - Fix a security issue in dataset uploads. [#40962](https://github.com/Azure/azure-sdk-for-js/pull/40962)
+- Name: '@azure/arm-appnetwork'
+  Version: 1.0.0
+  DisplayName: Resource Management - App Network
+  ServiceName: App Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/arm-appnetwork_1.0.0/sdk/appnetwork/arm-appnetwork/CHANGELOG.md
+  ChangelogContent: ""
+- Name: '@azure/batch'
+  Version: 14.0.0
+  DisplayName: Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/azure/azure-sdk-for-js/tree/main/sdk/batch/batch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    - Removed `BatchClient.listPoolUsageMetrics`, its operation exports, `ListPoolUsageMetricsOptionalParams`, and `BatchPoolUsageMetrics`, matching their removal from the new service API. [#40667](https://github.com/Azure/azure-sdk-for-js/pull/40667)
+    - Removed `"retaineddata"` from `BatchNodeDeallocationOption`. Use `"requeue"`, `"terminate"`, or `"taskcompletion"` instead. [#40667](https://github.com/Azure/azure-sdk-for-js/pull/40667)
+
+    #### Features Added
+
+    - Updated the default Azure Batch service API version to `2026-10-01`. [#40667](https://github.com/Azure/azure-sdk-for-js/pull/40667)
+    - Added the new virtual machine hardware, availability-zone placement, and resiliency configuration models and serialization. [#40667](https://github.com/Azure/azure-sdk-for-js/pull/40667)
+
+    #### Bugs Fixed
+
+    - Fixed pagination to read continuation links before deserialization renames `odata.nextLink`, ensuring subsequent requests retain the selected API version. [#40667](https://github.com/Azure/azure-sdk-for-js/pull/40667)
+
+    - Fixed error detection in long-running operation pollers so that a `RestError` is recognized even when the
+    consuming application resolves more than one copy of `@azure/core-rest-pipeline`. The pollers now use the
+    `isRestError` type guard rather than an `instanceof` check, which compares constructor identity.
 
