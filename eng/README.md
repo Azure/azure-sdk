@@ -36,7 +36,7 @@ given package ecosystem as well as by reading release tags from our mono repos. 
 - `MSDocService` - This field is the value of the Microsoft Learn `ms.service` metadata. If it is empty, the service directory is used.
 - `Notes` - This is an open field that can be used to add any particular notes for a given package.
 
-Text fields are HTML-escaped when rendered, so they are shown literally and cannot contain markup. Link fields (`RepoPath` when it is a full URL, `MSDocs`, `GHDocs`, `ReplaceGuide`) must be absolute `http://` or `https://` URLs; any other value is rendered without a link.
+Text fields are HTML-escaped when rendered, so they are shown literally and cannot contain markup. Link destinations must be absolute `http://` or `https://` URLs after applying the existing template/default rules for `RepoPath`, `MSDocs`, and `GHDocs`; rejected destinations are rendered without a link. Empty `MSDocs` and `GHDocs` fields still use their default link templates. `ReplaceGuide` follows the same HTTP(S) restriction.
 
 ### Spec CSV Fields
 
