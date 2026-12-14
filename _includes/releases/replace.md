@@ -5,11 +5,13 @@
     {% for replaceItem in replaceItems %}
         {% assign replaceItemS = replaceItem | strip %}
         {% assign package_root_url = package_root_url_template | replace: 'item.GroupId/item.Package', replaceItemS | replace: 'item.Package', replaceItemS %}
-        <li><a href="{{ package_root_url }}">{{ replaceItemS }}</a></li>
+        {% include releases/safeurl.md url=package_root_url %}
+        <li>{% if safe_url != "" %}<a href="{{ safe_url }}">{{ replaceItemS | escape }}</a>{% else %}{{ replaceItemS | escape }}{% endif %}</li>
     {% endfor %}
     </ul>
     {% if item.ReplaceGuide != "" and item.ReplaceGuide != "NA" %}
-    See <a href="{{ item.ReplaceGuide }}">migration guide</a>.
+    {% include releases/safeurl.md url=item.ReplaceGuide %}
+    See {% if safe_url != "" %}<a href="{{ safe_url }}">migration guide</a>{% else %}migration guide{% endif %}.
     {% endif %}
     </small>
     </div>

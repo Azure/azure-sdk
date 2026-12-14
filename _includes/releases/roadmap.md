@@ -7,7 +7,7 @@
         {% assign versionDateQuarter = versionDateParts[0] | divided_by: 3.0 | ceil %}
         {% capture versionDateString %}Q{{versionDateQuarter}}-{{versionDateParts[2]}}{% endcapture %}
         {% unless versionNumber contains "b" || versionNumber contains "p" %}
-            {{ versionDateString }}
+            {{ versionDateString | escape }}
         {% endunless%}
     {% endif %}
 {% endfor %}

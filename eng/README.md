@@ -36,6 +36,8 @@ given package ecosystem as well as by reading release tags from our mono repos. 
 - `MSDocService` - This field is the value of the Microsoft Learn `ms.service` metadata. If it is empty, the service directory is used.
 - `Notes` - This is an open field that can be used to add any particular notes for a given package.
 
+Text fields are HTML-escaped when rendered, so they are shown literally and cannot contain markup. Link fields (`RepoPath` when it is a full URL, `MSDocs`, `GHDocs`, `ReplaceGuide`) must be absolute `http://` or `https://` URLs; any other value is rendered without a link.
+
 ### Spec CSV Fields
 
 - `SpecPath` - Either the path to the `README.md` file that defines the spec files or the folder that contains all the spec files.

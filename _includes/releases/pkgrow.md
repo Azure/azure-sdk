@@ -13,9 +13,9 @@
     {% endif %}
 
     <tr scope="row">
-        <td title="{{ item.Package }}">
-            <div><strong>{{ item.DisplayName }} {% if include.type == "all" and item.New == "true" %}<i>(New)</i>{%endif%}</strong></div>
-            <div><small>{{item.Package}}</small></div>
+        <td title="{{ item.Package | escape }}">
+            <div><strong>{{ item.DisplayName | escape }} {% if include.type == "all" and item.New == "true" %}<i>(New)</i>{%endif%}</strong></div>
+            <div><small>{{ item.Package | escape }}</small></div>
             <div>{% include releases/replace.md %}</div>
         </td>
     {% if include.type != "deprecated" %}
