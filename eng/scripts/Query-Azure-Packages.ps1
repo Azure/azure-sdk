@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param (
-  [string] $language = "all",
+  [string[]] $language = "all",
   [string] $github_pat = $env:GITHUB_PAT,
   [string] $nuget_pat = $env:NUGET_PAT,
   [boolean] $updateDeprecated = $false,
@@ -679,62 +679,33 @@ if ($RunDeprecationOnly) {
   }
 }
 
-switch($language)
+if ($language -contains "all")
 {
-  "all" {
-    Write-Latest-Versions "js"
-    Write-Latest-Versions "dotnet"
-    Write-Latest-Versions "python"
-    Write-Latest-Versions "cpp"
-    Write-Latest-Versions "go"
-    Write-Latest-Versions "rust"
+  $language = @("js", "dotnet", "python", "cpp", "go", "rust", "java", "android")
+}
 
+foreach ($lang in $language)
+{
+  if ($lang -in @("java", "android") -and $language.Count -gt 1)
+  {
     # Maven search api has lots of reliability issues so keeping this error
     # handling here to keep it from failing the pipeline all the time.
     try {
-      Write-Latest-Versions "java"
-      Write-Latest-Versions "android"
+      Write-Latest-Versions $lang
     }
     catch {
       Write-Host "Exception: $_"
       Write-Host "Maven search appears to be down currently, so java and android updates might not complete successfully. See https://status.maven.org/ for current status."
+      break
     }
-    break
   }
-  "java" {
-    Write-Latest-Versions $language
-    break
+  elseif ($lang -in @("js", "dotnet", "python", "cpp", "go", "rust", "java", "android"))
+  {
+    Write-Latest-Versions $lang
   }
-  "js" {
-    Write-Latest-Versions $language
-    break
-  }
-  "dotnet" {
-    Write-Latest-Versions $language
-    break
-  }
-  "python" {
-    Write-Latest-Versions $language
-    break
-  }
-  "cpp" {
-    Write-Latest-Versions $language
-    break
-  }
-  "go" {
-    Write-Latest-Versions $language
-    break
-  }
-  "android" {
-    Write-Latest-Versions $language
-    break
-  }
-  "rust" {
-    Write-Latest-Versions $language
-    break
-  }
-  default {
-    Write-Host "Unrecognized Language: $language"
+  else
+  {
+    Write-Host "Unrecognized Language: $lang"
     exit 1
   }
 }

@@ -43,4 +43,172 @@ entries:
     #### Features Added
 
     - Added optional `test` and `unstable_fake` features with experimental `clients::fake::SecretServer` and `SecretClient::with_fake()` APIs to build credential-free tests using the existing client.
+- Name: azure_data_cosmos
+  Version: 1.1.0
+  DisplayName: Cosmos DB
+  ServiceName: Cosmos DB
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos@1.1.0/sdk/cosmos/azure_data_cosmos/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Keep shared partition topology loading independent of caller deadlines and cancellation, so other callers can reuse completed pages without restarting the fill. Dropping the final external driver owner aborts pending fills, including overlapping fills for different containers. Token acquisition remains unbounded while the driver is owned. ([#5603](https://github.com/Azure/azure-sdk-for-rust/pull/5603))
+    - Preserve query routing for complex FROM sources and JOIN aliases by limiting Rust-local planning to proven container-document references; reject unescaped keyword aliases and distinguish actual OFFSET clauses during rewriting. ([#5664](https://github.com/Azure/azure-sdk-for-rust/pull/5664))
+    - Retain partition-key-range pages across HTTP 429 retries, bypassing configured throttle caps until success, a non-429 result, deadline, or cancellation; persistent throttling without a deadline or cancellation can wait indefinitely, while joined callers keep independent deadlines. ([#5595](https://github.com/Azure/azure-sdk-for-rust/pull/5595))
+    - Report query-page deserialization failures in operation-level diagnostics while preserving request statuses and charges. ([#5385](https://github.com/Azure/azure-sdk-for-rust/pull/5385))
+    - Gateway now scopes explicit compound session tokens to each request's resolved physical partition key range. Without a resolved range, Gateway sends the original token. If scoping is unsafe, Gateway omits the token without changing consistency; Gateway V2 retains its Session-to-Eventual fallback. Both record the omission in request diagnostics. The omitted token cannot guarantee read-your-writes for that attempt. ([#5683](https://github.com/Azure/azure-sdk-for-rust/pull/5683))
+    - Restore checkpoint-owned change-feed starts, preserve round-robin progress across resumes, and correctly scope hierarchical-prefix feeds across overlapping partitions. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+    - A checkpoint's saved start takes precedence over a newly supplied change-feed start. Omit the continuation token to start a new feed. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+
+    #### Features Added
+
+    - Reuse `QueryOptions::max_buffered_query_window` to cap unique groups retained by cross-partition `GROUP BY` (default 1000); queries exceeding the cap fail before returning partial results, without requiring TOP/LIMIT. ([#5684](https://github.com/Azure/azure-sdk-for-rust/pull/5684))
+    - Added `ContainerClient::begin_delete_by_partition_key` behind the off-by-default `unstable_delete_by_partition_key` feature to start background deletion of items in a logical partition. ([#5620](https://github.com/Azure/azure-sdk-for-rust/pull/5620))
+    - Added UTC timestamps to diagnostics JSON and `DiagnosticsContext::start_time()` for correlating operations with service incidents. ([#5630](https://github.com/Azure/azure-sdk-for-rust/pull/5630))
+    - Aggregate and dotted-path `GROUP BY` queries over simple container roots and validated array JOINs can now use Rust-local planning without a native planner or Gateway query-plan request. ([#5664](https://github.com/Azure/azure-sdk-for-rust/pull/5664))
+    - Added cross-partition `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, and distinct-count queries using `COUNT` over a `DISTINCT` subquery; grouped results support live paging, but aggregates and groups do not support external continuation tokens. ([#5541](https://github.com/Azure/azure-sdk-for-rust/pull/5541))
+    - Added SQL filter predicates to unstable PATCH instruction payloads for atomic conditional server-side PATCH execution. ([#5572](https://github.com/Azure/azure-sdk-for-rust/pull/5572))
+    - Added `DiagnosticsContext::clone_with_status` to copy diagnostics with an updated operation status while preserving request history. ([#5385](https://github.com/Azure/azure-sdk-for-rust/pull/5385))
+    - Added paged `ContainerClient::read_many` with shared `ItemSelector`, `ItemScope`, and `ItemFilter` types for key/id, partition, or feed-range selections, optional selector filters, and result collection with aggregate diagnostics. ([#5385](https://github.com/Azure/azure-sdk-for-rust/pull/5385))
+    - Added ranked full-text and weighted text/vector hybrid search, with per-query `FullTextScoreScope` and bounded buffered results. ([#5384](https://github.com/Azure/azure-sdk-for-rust/pull/5384))
+
+    #### Breaking Changes
+
+    - Consumed legacy single-request prefix checkpoints cannot safely resume across physical ranges and are rejected; start a new feed with an explicit start position. Older unpolled single-request checkpoints require the original start on resume. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+- Name: azure_data_cosmos_driver
+  Version: 1.1.0
+  DisplayName: Cosmos DB Client Driver
+  ServiceName: Cosmos DB
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos_driver@1.1.0/sdk/cosmos/azure_data_cosmos_driver/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - The in-memory emulator now reports container `backupPolicy` for accounts configured with continuous backup. ([#5662](https://github.com/Azure/azure-sdk-for-rust/pull/5662))
+    - Scoped queries no longer fail with `500/20302` when every partition-key predicate range falls outside the requested EPK bounds. ([#5662](https://github.com/Azure/azure-sdk-for-rust/pull/5662))
+    - Keep shared partition-key-range fills running when an initiating caller times out or cancels, preserving pagination progress for other callers. Dropping the final external driver owner aborts pending fills, including overlapping fills for different containers. Token acquisition remains unbounded while the driver is owned. ([#5603](https://github.com/Azure/azure-sdk-for-rust/pull/5603))
+    - `FeedRange::is_subset_of` and `FeedRange::overlaps` now treat equal-bound ranges, including complete logical-partition ranges, as single EPK points under half-open `[min, max)` containment. ([#5662](https://github.com/Azure/azure-sdk-for-rust/pull/5662))
+    - Fall back to native/Gateway planning for derived-table and nested document sources, standalone array iterators, and source-less aggregates; prevent JOIN aliases from being mistaken for partition keys, reject unescaped keyword aliases, and use parsed clause boundaries for query rewrites. ([#5664](https://github.com/Azure/azure-sdk-for-rust/pull/5664))
+    - Fixed metadata writes such as container delete, container replace, and offer replace failing with HTTP 500 or 404 by sending `Prefer: return=minimal` only for item writes, not for database, container, script, or offer operations. ([#5673](https://github.com/Azure/azure-sdk-for-rust/pull/5673))
+    - Retain partition-key-range pages across 429 retries regardless of throttling caps, until success, a non-429 result, deadline, or cancellation; persistent throttling can wait indefinitely without a deadline or cancellation. ([#5595](https://github.com/Azure/azure-sdk-for-rust/pull/5595))
+    - Preserve complete single-partition emulator aggregate, GROUP BY, and DISTINCT results across pages, and retain quoted aliases and floating-point literals in query rewrites. ([#5552](https://github.com/Azure/azure-sdk-for-rust/pull/5552))
+    - Apply `DISTINCT` to completed `GROUP BY` projections before result windows, preserving identical partition-local aggregate contributions and deduplicating equal final projections. ([#5541](https://github.com/Azure/azure-sdk-for-rust/pull/5541))
+    - Preserve session tokens from query pages suppressed by `DISTINCT` or `OFFSET`, including terminal distinct-count results and empty-page flushes. ([#5541](https://github.com/Azure/azure-sdk-for-rust/pull/5541))
+    - Normalize native query-plan partition bounds using the container's partition key kind and version, preventing malformed EPK errors during cross-partition queries. ([#5541](https://github.com/Azure/azure-sdk-for-rust/pull/5541))
+    - Gateway V2 now loads lazy partition topology on demand to scope explicit compound session tokens; topology-loading failures propagate, while unavailable safe scoping omits the token and downgrades Session consistency to Eventual for that attempt, without a read-your-writes guarantee. ([#5585](https://github.com/Azure/azure-sdk-for-rust/pull/5585))
+    - Gateway now scopes explicit compound session tokens to each request's resolved physical partition key range. Without a resolved range, Gateway sends the original token. If scoping is unsafe, Gateway omits the token without changing consistency; Gateway V2 retains its Session-to-Eventual fallback. Both record the omission in request diagnostics. The omitted token cannot guarantee read-your-writes for that attempt. ([#5683](https://github.com/Azure/azure-sdk-for-rust/pull/5683))
+    - Replace stale change-feed start headers, retain starts and polling positions in checkpoints, and preserve hierarchical-prefix leaf bounds on both gateway transports. Invalid keyed change feeds return errors instead of panicking during planning. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+    - A checkpoint's saved start takes precedence over a newly supplied change-feed start. Omit the continuation token to start a new feed. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+
+    #### Features Added
+
+    - Added `models::partition_key_bounds` to compute EPK bounds for a complete key or MultiHash prefix and reject invalid key arity. ([#5662](https://github.com/Azure/azure-sdk-for-rust/pull/5662))
+    - Enforce `PlanOptions::max_buffered_query_window` as a runtime cap on unique groups retained by cross-partition `GROUP BY` (default 1000); exceeding it returns 400/20130 before partial results are emitted. ([#5684](https://github.com/Azure/azure-sdk-for-rust/pull/5684))
+    - Added the container-scoped `CosmosOperation::delete_by_partition_key` operation and in-memory emulator support. ([#5620](https://github.com/Azure/azure-sdk-for-rust/pull/5620))
+    - Added UTC timestamps to operation, attempt, and event diagnostics, with `azure_core::time::OffsetDateTime` getters and timestamp ranges for compacted retry runs. ([#5630](https://github.com/Azure/azure-sdk-for-rust/pull/5630))
+    - Added local planning for `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, and dotted-path `GROUP BY` over simple container roots and validated array JOINs without a Gateway query-plan request. ([#5664](https://github.com/Azure/azure-sdk-for-rust/pull/5664))
+    - Added in-memory emulator service-style aggregate, GROUP BY, and canonical distinct-count plans and split-safe partition partials for account-free testing of the production query pipeline. ([#5552](https://github.com/Azure/azure-sdk-for-rust/pull/5552))
+    - Added client-side merging of cross-partition aggregates, `GROUP BY`, and distinct counts from native or Gateway query plans, preserving live iteration and split recovery. ([#5541](https://github.com/Azure/azure-sdk-for-rust/pull/5541))
+    - Added server-side PATCH filter predicates to `PatchInstructions` through the standard `condition` request envelope, with explicit rejection when execution resolves to client-side read-modify-write. ([#5572](https://github.com/Azure/azure-sdk-for-rust/pull/5572))
+    - Added `DiagnosticsContext::clone_with_status` to copy diagnostics with an updated operation status while preserving request history. ([#5385](https://github.com/Azure/azure-sdk-for-rust/pull/5385))
+    - Added non-resumable read-many plans with `ItemSelector`, `ItemScope`, and `ItemFilter` for key/id, partition, or feed-range selections, including hierarchical prefixes, parameterized selector filters, and bounded query batches. ([#5385](https://github.com/Azure/azure-sdk-for-rust/pull/5385))
+    - Added `FullTextScoreScope` and client-side ranked full-text and weighted hybrid query execution with bounded result windows. ([#5384](https://github.com/Azure/azure-sdk-for-rust/pull/5384))
+
+    #### Breaking Changes
+
+    - Consumed legacy single-request prefix checkpoints cannot safely resume across physical ranges and are rejected; start a new feed with an explicit start position. Older unpolled single-request checkpoints require the original start on resume. ([#5448](https://github.com/Azure/azure-sdk-for-rust/pull/5448))
+- Name: azure_data_cosmos_macros
+  Version: 1.1.0
+  DisplayName: Cosmos DB SDK Macros
+  ServiceName: Cosmos DB
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos_macros@1.1.0/sdk/cosmos/azure_data_cosmos_macros/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    - Aligned the crate version with the Cosmos DB driver and client; no public API changes. ([#5696](https://github.com/Azure/azure-sdk-for-rust/pull/5696))
+- Name: azure_messaging_eventhubs_checkpointstore_blob
+  Version: 0.11.0
+  DisplayName: Event Hubs Checkpoint Store for Azure Blob Storage
+  ServiceName: Event Hubs
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_messaging_eventhubs_checkpointstore_blob@0.11.0/sdk/eventhubs/azure_messaging_eventhubs_checkpointstore_blob/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    - The checkpoint and ownership blob key that `BlobCheckpointStore` reads and writes now folds the fully qualified namespace, the event hub name, and the consumer group to lowercase ASCII. The partition id keeps its case, so `NS.ServiceBus.Windows.Net/My-Hub/$Default/checkpoint/0` becomes `ns.servicebus.windows.net/my-hub/$default/checkpoint/0`, and the ownership key changes in the same way. Event Hubs treats the consumer group as case insensitive, so a deployment that spelled the group `$Default` on one run and `$default` on the next built two disjoint key sets and reprocessed events. Records that an older Rust client wrote stay at the old key and become unreachable. The change adds no dual read and no fallback lookup, and a processor that starts against an existing container resumes from its configured start position. ([#5099](https://github.com/Azure/azure-sdk-for-rust/issues/5099))
+- Name: azure_messaging_eventhubs
+  Version: 0.17.0
+  DisplayName: Event Hubs
+  ServiceName: Event Hubs
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_messaging_eventhubs@0.17.0/sdk/eventhubs/azure_messaging_eventhubs/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `with_tracing_provider` to producer, consumer, and buffered producer builders for operation and AMQP tracing, structured lifecycle logs, and an optional `metrics` feature for native OpenTelemetry counters and duration histograms.
+    - Added the `ErrorKind::MessageSizeExceeded { requested, max_allowed }` error variant. `send_event` and `send_message` report it when the encoded message is larger than the maximum the sender link allows, so a caller can branch on the kind instead of the message. This matches the `EventHubsException` with `FailureReason.MessageSizeExceeded` that .NET reports for the same message.
+    - Added `ConsumerClientBuilder::with_idle_timeout` and `ProducerClientBuilder::with_idle_timeout` to configure the AMQP connection idle timeout and enable peer heartbeat negotiation. The timeout defaults to 60 seconds, matching the .NET Event Hubs SDK.
+
+    #### Bugs Fixed
+
+    - `InMemoryCheckpointStore::claim_ownership` now treats a stale ETag as a lost claim instead of an error, the same way `BlobCheckpointStore` does. It skips that partition, returns the partitions it did claim, and logs the conflict at the debug level. A single lost claim used to return an error that reached `EventProcessor::run`, which stopped every partition the instance owned and discarded the new ETag for each partition that the same batch had already renewed. ([#5095](https://github.com/Azure/azure-sdk-for-rust/issues/5095))
+    - Receivers sharing one partition link now resume after the last delivered offset or sequence number during link, session, and connection recovery. ([#5405](https://github.com/Azure/azure-sdk-for-rust/issues/5405))
+    - `ConsumerClient::open_receiver_on_partition` logged that the receiver attached before it opened any AMQP link. The log now reports the deferred attach, so a trace of a failed connection no longer claims an attach that had not happened. Polling `EventReceiver::stream_events()` starts that attach when the receiver needs one, and the documentation on `open_receiver_on_partition`, `EventProcessor::run`, and `PartitionClient::stream_events` now states it. ([#5094](https://github.com/Azure/azure-sdk-for-rust/issues/5094))
+    - `send_event` and `send_message` now reject a message larger than the maximum the sender link allows, and they do not transfer it. The AMQP library treats that maximum as a split boundary and fragmented an oversized message across transfer frames, so a 2 MiB event reached the partition. The batch path already enforced the same limit. ([#5101](https://github.com/Azure/azure-sdk-for-rust/issues/5101))
+    - `EventProcessor::shutdown` now cancels pending partition reads and releases this instance's ownership records; restarting issues fresh clients, and `close` uses the same stop path. ([#5096](https://github.com/Azure/azure-sdk-for-rust/issues/5096))
+    - Producer sends and sender metadata waits now enforce `RetryOptions::max_total_elapsed` while preparation, transport I/O, recovery, or backoff is pending; expiry returns an I/O timeout and retires the captured connection.
+    - Connection recovery and client close now terminate failed transports without waiting for graceful shutdown, and cancelled recovery leaves generation state usable.
+    - Sends waiting for settlement now retry when a peer invalidates their connection, session, or link. These retries use the configured limits and backoff. A lost acknowledgement can cause duplicate events.
+    - A receive no longer charges its wait for an event to the recovery budget. `RetryOptions::max_total_elapsed` now counts only recovery work for a receive, so a partition that waited longer than the limit before a recoverable error, such as a dropped session, now recovers instead of returning the error. A receive link that fails after a healthy wait of at least 10 seconds now starts a new recovery with a new retry count, like an empty receive in the .NET SDK. The terminal recovery warning now reports the stop reason, the retry count and elapsed time with their limits, the receive wait, and the connection and partition IDs.
+    - `InMemoryCheckpointStore::update_ownership` and `claim_ownership` now reject a claim that carries an ETag for a key with no stored record, instead of granting the claim. The blob store denies the same claim. ([#4868](https://github.com/Azure/azure-sdk-for-rust/issues/4868))
+
+    #### Breaking Changes
+
+    - Custom `CheckpointStore` implementations must now support ownership release during processor shutdown: `claim_ownership` must persist records with `owner_id: None` and return successful releases with new ETags and updated modification times, and `list_ownerships` must include released records with their current ETags. Update custom stores to follow this contract so another processor can claim released partitions without waiting for ownership expiration. The bundled `BlobCheckpointStore` already supports this behavior.
+    - The checkpoint and ownership blob key that `Checkpoint::get_checkpoint_blob_prefix_name`, `Checkpoint::get_checkpoint_blob_name`, `Ownership::get_ownership_prefix_name`, and `Ownership::get_ownership_name` build now folds the fully qualified namespace, the event hub name, and the consumer group to lowercase ASCII. The partition id keeps its case, so `NS.ServiceBus.Windows.Net/My-Hub/$Default/checkpoint/0` becomes `ns.servicebus.windows.net/my-hub/$default/checkpoint/0`, and the ownership key changes in the same way. Event Hubs treats the consumer group as case insensitive, so a deployment that spelled the group `$Default` on one run and `$default` on the next built two disjoint key sets and reprocessed events. Records that an older Rust client wrote stay at the old key and become unreachable. The change adds no dual read and no fallback lookup, and a processor that starts against an existing container resumes from its configured start position. ([#5099](https://github.com/Azure/azure-sdk-for-rust/issues/5099))
+    - Removed AMQP-over-WebSockets support, including the `AmqpTransport::WebSocket` variant and the `fe2o3_amqp_ws` and `fe2o3_amqp_ws_rustls` features, to eliminate the prohibited `sha1` dependency. `AmqpTransport::Tcp` and the APIs that select the transport remain available. ([#5261](https://github.com/Azure/azure-sdk-for-rust/issues/5261))
+- Name: azure_data_cosmos_macros
+  Version: 1.2.0-beta.1
+  DisplayName: Cosmos DB SDK Macros
+  ServiceName: Cosmos DB
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos_macros@1.2.0-beta.1/sdk/cosmos/azure_data_cosmos_macros/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    #### Features Added
+
+    #### Breaking Changes
+- Name: azure_data_cosmos_driver
+  Version: 1.1.1
+  DisplayName: Cosmos DB Client Driver
+  ServiceName: Cosmos DB
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos_driver@1.1.1/sdk/cosmos/azure_data_cosmos_driver/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed automatic and explicit session-token scoping with stale partition topology on both gateways. ([#5742](https://github.com/Azure/azure-sdk-for-rust/pull/5742))
+    - Restore `c1.` query checkpoints so queries can resume across driver 1.0 and 1.1.1, including after resuming a `c2.` query checkpoint from 1.1.0. Change-feed checkpoints remain `c2.`. ([#5715](https://github.com/Azure/azure-sdk-for-rust/pull/5715))
+    - The in-memory emulator now negotiates binary responses when the `CosmosBinary` format token carries `+feature` suffixes, such as `CosmosBinary+Base64Strings+NumberArrays+UInt64`. ([#5717](https://github.com/Azure/azure-sdk-for-rust/pull/5717))
+- Name: azure_data_cosmos
+  Version: 1.1.1
+  DisplayName: Cosmos DB
+  ServiceName: Cosmos DB
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos@1.1.1/sdk/cosmos/azure_data_cosmos/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed automatic and explicit session-token scoping with stale partition topology on both gateways. ([#5742](https://github.com/Azure/azure-sdk-for-rust/pull/5742))
+    - Restore `c1.` query checkpoints so queries can resume across SDK 1.0 and 1.1.1, including after resuming a `c2.` query checkpoint from 1.1.0. Change-feed checkpoints remain `c2.`. ([#5715](https://github.com/Azure/azure-sdk-for-rust/pull/5715))
 

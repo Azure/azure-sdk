@@ -162,4 +162,196 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/search/armsearch/v2.0.0/sdk/resourcemanager/search/armsearch/CHANGELOG.md
   ChangelogContent: ""
+- Name: sdk/resourcemanager/netapp/armnetapp
+  Version: 12.1.0-beta.1
+  DisplayName: Resource Management - Net App
+  ServiceName: Net App
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/netapp/armnetapp/v12.1.0-beta.1/sdk/resourcemanager/netapp/armnetapp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/applicationinsights/armapplicationinsights
+  Version: 2.0.0-beta.5
+  DisplayName: Resource Management - Application Insights
+  ServiceName: Application Insights
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/applicationinsights/armapplicationinsights/v2.0.0-beta.5/sdk/resourcemanager/applicationinsights/armapplicationinsights/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/digitalassets/armdigitalassets
+  Version: 0.1.0
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/digitalassets/armdigitalassets/v0.1.0/sdk/resourcemanager/digitalassets/armdigitalassets/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/servicefabricmanagedclusters/armservicefabricmanagedclusters
+  Version: 1.1.0-beta.3
+  DisplayName: Resource Management - Service Fabric Managed Clusters
+  ServiceName: Service Fabric Managed Clusters
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/servicefabricmanagedclusters/armservicefabricmanagedclusters/v1.1.0-beta.3/sdk/resourcemanager/servicefabricmanagedclusters/armservicefabricmanagedclusters/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/storage/azblob
+  Version: 1.8.4
+  DisplayName: Storage - Blobs
+  ServiceName: Storage
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/storage/azblob/v1.8.4/sdk/storage/azblob/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    * Fixed `GetSASURL` on blob clients to return an error when the snapshot timestamp is invalid.
+- Name: sdk/resourcemanager/mongocluster/armmongocluster
+  Version: 1.4.0-beta.1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/mongocluster/armmongocluster/v1.4.0-beta.1/sdk/resourcemanager/mongocluster/armmongocluster/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/dataprotection/armdataprotection
+  Version: 4.3.0
+  DisplayName: Resource Management - Data Protection
+  ServiceName: Data Protection
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/dataprotection/armdataprotection/v4.3.0/sdk/resourcemanager/dataprotection/armdataprotection/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/compute/armcompute
+  Version: 9.0.1
+  DisplayName: Resource Management - Compute
+  ServiceName: Compute
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/compute/armcompute/v9.0.1/sdk/resourcemanager/compute/armcompute/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/networksecurity/armnetworksecurity
+  Version: 0.2.0
+  DisplayName: Resource Management - Network Security
+  ServiceName: Network Security
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/networksecurity/armnetworksecurity/v0.2.0/sdk/resourcemanager/networksecurity/armnetworksecurity/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/compute/armbulkactions
+  Version: 1.0.0
+  DisplayName: Resource Management - Bulk Actions
+  ServiceName: Compute
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/compute/armbulkactions/v1.0.0/sdk/resourcemanager/compute/armbulkactions/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/azcore
+  Version: 1.24.1
+  DisplayName: Core
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/azcore/v1.24.1/sdk/azcore/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    * Fixed negative `policy.RetryOptions.RetryDelay` values using `MaxRetryDelay` instead of retrying without delay.
+    * Fixed `ResponseError` allocating memory quadratic in the nesting depth of a deeply nested JSON error body. Bodies nested more than 32 levels deep are now included verbatim instead of pretty-printed.
+- Name: sdk/data/aztables
+  Version: 1.4.2
+  DisplayName: Tables
+  ServiceName: Tables
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/data/aztables/v1.4.2/sdk/data/aztables/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    * Fixed `SASSignatureValues.Sign` and `Client.GetTableSASURL` leaving the partition and row key range (`spk`, `srk`, `epk`, `erk`) out of the SAS query parameters, although the range was included in the signature. See [#27957](https://github.com/Azure/azure-sdk-for-go/issues/27957).
+    * Fixed `Client.GetTableSASURL` leaving out the `/` between the service URL and the table name when the service URL has no trailing slash, such as for a client made with `NewClientWithSharedKey`.
+- Name: sdk/resourcemanager/compute/armworkloadmanager
+  Version: 0.2.0
+  DisplayName: Resource Management - Compute Workload Manager
+  ServiceName: Compute Workload Manager
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/compute/armworkloadmanager/v0.2.0/sdk/resourcemanager/compute/armworkloadmanager/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/resourcehealth/armresourcehealth
+  Version: 1.5.0
+  DisplayName: Resource Management - Resource Health
+  ServiceName: Resource Health
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/resourcehealth/armresourcehealth/v1.5.0/sdk/resourcemanager/resourcehealth/armresourcehealth/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/security/keyvault/azcertificates
+  Version: 1.6.0
+  DisplayName: Key Vault - Certificates
+  ServiceName: Key Vault
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/security/keyvault/azcertificates/v1.6.0/sdk/security/keyvault/azcertificates/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    * Only callers upgrading from `1.5.1-beta.1` are affected: replace
+    `azcertificates.NewPlatformManaged(usage, metadata)` with
+    `&azcertificates.PlatformManaged{CertificateUsage: to.Ptr(usage), Metadata: metadata}`
+    (`to` is `github.com/Azure/azure-sdk-for-go/sdk/azcore/to`).
+
+    #### Features Added
+
+    * Added support for service API version `2026-04-01`, which is now the default. To override it, set `ClientOptions.APIVersion`.
+- Name: sdk/resourcemanager/containerinstance/armcontainerinstance
+  Version: 4.0.0
+  DisplayName: Resource Management - Container Instances
+  ServiceName: Container Instances
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/containerinstance/armcontainerinstance/v4.0.0/sdk/resourcemanager/containerinstance/armcontainerinstance/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/appnetwork/armappnetwork
+  Version: 1.0.0
+  DisplayName: Resource Management - App Network
+  ServiceName: App Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/appnetwork/armappnetwork/v1.0.0/sdk/resourcemanager/appnetwork/armappnetwork/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/batch/armbatch
+  Version: 5.0.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/batch/armbatch/v5.0.0/sdk/resourcemanager/batch/armbatch/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/data/azappconfig
+  Version: 2.3.2
+  DisplayName: App Configuration
+  ServiceName: App Configuration
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/data/azappconfig/v2.3.2/sdk/data/azappconfig/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    * `NewListSettingsPager` and `NewListRevisionsPager` now send `SettingSelector.AcceptDateTime` as the `Accept-Datetime` header instead of the `after` query parameter. `NewCheckSettingsPager` and `NewListSettingsForSnapshotPager` now send it on every page, and pagers follow only `rel="next"` links ([#27980](https://github.com/Azure/azure-sdk-for-go/issues/27980)).
+- Name: sdk/batch/azbatch
+  Version: 1.0.0
+  DisplayName: Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/batch/azbatch/v1.0.0/sdk/batch/azbatch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+    - Initial stable release of the Azure Batch client module for Go.
+- Name: sdk/resourcemanager/netapp/armnetapp
+  Version: 12.0.1
+  DisplayName: Resource Management - Net App
+  ServiceName: Net App
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/netapp/armnetapp/v12.0.1/sdk/resourcemanager/netapp/armnetapp/CHANGELOG.md
+  ChangelogContent: ""
 
