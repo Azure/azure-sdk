@@ -191,4 +191,500 @@ entries:
     - Added feature flag resource models for conditions, variants, allocation, and telemetry, plus selectors, conditional operations, paged listing, and revision history.
     - Feature flag clients list feature flag labels, while configuration clients continue to list key-value labels.
   GroupId: com.azure
+- Name: com.azure.resourcemanager+azure-resourcemanager-netapp
+  Version: 2.7.0-beta.1
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-netapp_2.7.0-beta.1/sdk/netapp/azure-resourcemanager-netapp/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-postgresqlflexibleserver
+  Version: 3.1.0
+  DisplayName: Resource Management - PostgreSQL Flexible Server
+  ServiceName: PostgreSQL
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-postgresqlflexibleserver_3.1.0/sdk/postgresqlflexibleserver/azure-resourcemanager-postgresqlflexibleserver/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-consumption
+  Version: 1.1.0
+  DisplayName: Resource Management - Consumption
+  ServiceName: Consumption
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/azure-resourcemanager-consumption_1.0.0/sdk/consumption/azure-resourcemanager-consumption/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-relay
+  Version: 1.2.0-beta.1
+  DisplayName: Resource Management - Relay
+  ServiceName: Relay
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-relay_1.2.0-beta.1/sdk/relay/azure-resourcemanager-relay/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-servicefabricmanagedclusters
+  Version: 1.2.0-beta.3
+  DisplayName: Resource Management - Service Fabric Managed Clusters
+  ServiceName: Service Fabric Managed Clusters
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-servicefabricmanagedclusters_1.2.0-beta.3/sdk/servicefabricmanagedclusters/azure-resourcemanager-servicefabricmanagedclusters/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-mongocluster
+  Version: 1.4.0-beta.1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-mongocluster_1.4.0-beta.1/sdk/mongocluster/azure-resourcemanager-mongocluster/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-digitalassets
+  Version: 1.0.0-beta.1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-digitalassets_1.0.0-beta.1/sdk/digitalassets/azure-resourcemanager-digitalassets/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-compute
+  Version: 2.63.2
+  DisplayName: Resource Management - Compute
+  ServiceName: Compute
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-compute_2.63.2/sdk/compute/azure-resourcemanager-compute/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-batch
+  Version: 4.0.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-batch_4.0.0/sdk/batch/azure-resourcemanager-batch/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager
+  Version: 2.67.0
+  DisplayName: Resource Management
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager_2.67.0/sdk/resourcemanager/azure-resourcemanager/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-core-serializer-json-gson
+  Version: 1.5.1
+  DisplayName: Core - Client - Core Serializer GSON JSON
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-serializer-json-gson_1.5.1/sdk/core/azure-core-serializer-json-gson/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-metrics-opentelemetry
+  Version: 1.0.0-beta.42
+  DisplayName: azure-core-metrics-opentelemetry
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-metrics-opentelemetry_1.0.0-beta.42/sdk/core/azure-core-metrics-opentelemetry/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-vertx
+  Version: 1.4.0
+  DisplayName: azure-core-http-vertx
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-vertx_1.4.0/sdk/core/azure-core-http-vertx/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback without changing defaults or mutating
+    caller-supplied Vert.x options.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+    - Added support for azure-core's `AZURE_NON_PROXY_PARSER_VERSION` setting. With version `2`, non-proxy hosts are
+    matched the same way as in the other HTTP clients, and the proxy is set on each request to a host that doesn't match
+    them. Version `1`, the default, still converts them to Vert.x's non-proxy host list, which can bypass the proxy for
+    the wrong hosts. For example, `10.*` bypasses the proxy for `100.64.0.1`, and entries without a wildcard are compared
+    case-sensitively.
+
+    #### Bugs Fixed
+
+    - Fixed the `Expect: 100-continue` fallback wait starting before the request headers were written. Time the headers
+    spent reaching the wire, such as on the first request in a JVM, shortened the wait for `100 Continue` and could
+    cause the body to be sent before the service had a chance to answer.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-okhttp
+  Version: 1.15.0
+  DisplayName: Core - Client - HTTP OkHttp
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-okhttp_1.15.0/sdk/core/azure-core-http-okhttp/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback while preserving existing defaults.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+  GroupId: com.azure
+- Name: com.azure+azure-core-test
+  Version: 1.27.0-beta.21
+  DisplayName: Core - Client - Test
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-test_1.27.0-beta.21/sdk/core/azure-core-test/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Automatic test-proxy installation now uses a per-user cache instead of a shared temporary path. On POSIX file
+    systems the cache must be owned by and accessible only to the current user. Downloads are checked against GitHub's
+    published SHA-256 digest, and the cached executable is verified before launch. Installation now happens only when a
+    test proxy needs to be started, so an already running test proxy is used without installing one.
+    - Recording now fails closed if test-proxy sanitizer registration fails, including when a sanitizer is invalid.
+    Further requests are rejected and the recording session is discarded instead of saving data without the requested
+    redactions.
+  GroupId: com.azure
+- Name: com.azure+azure-core-amqp
+  Version: 2.13.1
+  DisplayName: Core - Client - AMQP
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-amqp_2.13.1/sdk/core/azure-core-amqp/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core
+  Version: 1.62.0
+  DisplayName: Core - Client - Core
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core_1.62.0/sdk/core/azure-core/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `HttpProtocolVersion` for configuring the maximum HTTP protocol version in HTTP client builders.
+    - Added `HttpClientOptions.getMaximumHttpVersion` and `setMaximumHttpVersion` for transport-independent HTTP protocol
+    configuration. An unset or cleared maximum preserves the selected transport's existing default.
+    - Added the `AZURE_NON_PROXY_PARSER_VERSION` environment variable and system property to opt in to corrected
+    `ProxyOptions` non-proxy host matching. ([#51341](https://github.com/Azure/azure-sdk-for-java/issues/51341)) The
+    default, `1`, keeps the current matching, and `2` will become the default in a future release. Version `2` applies to
+    `setNonProxyHosts`, `http.nonProxyHosts`, `http.proxy.non-proxy-hosts`, and `NO_PROXY`. With it:
+    - `storage1*` no longer matches `storage2.example.com`, and `10.*` no longer matches `100.64.0.1`.
+    - `192.168.` no longer matches `192.1689.0.1`.
+    - `.example.com` matches `example.com` and its subdomains, but not `badexample.com`.
+    - Bracketed IPv6 addresses such as `[::1]` are matched literally instead of as a regex character class.
+
+    #### Bugs Fixed
+
+    - Fixed `RetryPolicy` synchronous retry backoff not restoring the thread's interrupt status after catching
+    `InterruptedException`, which caused callers to silently lose the interruption signal.
+    - Fixed `FluxUtil.toFluxByteBuffer` emitting each partial read backed by an array of the full chunk size, which caused
+    consumers that retain the emitted buffers, such as uploads from an `InputStream` returning small reads, to use many
+    times more memory than the data read and fail with `OutOfMemoryError`. Emitted buffers are now sized to the data
+    read.
+    - Fixed `ProxyOptions` throwing `StringIndexOutOfBoundsException` for non-proxy hosts such as `.*`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-serializer-json-jackson
+  Version: 1.7.1
+  DisplayName: Core - Client - Core Serializer Jackson JSON
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-serializer-json-jackson_1.7.1/sdk/core/azure-core-serializer-json-jackson/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+    - Upgraded Jackson from `2.18.11` to `2.18.12`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-tracing-opentelemetry
+  Version: 1.0.0-beta.69
+  DisplayName: Core - Plugin - Tracing OpenTelemetry Plugin
+  ServiceName: Other
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-tracing-opentelemetry_1.0.0-beta.69/sdk/core/azure-core-tracing-opentelemetry/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    ##### Dependency Updates
+
+    - Upgraded `azure-core` from `1.61.0` to `1.62.0`.
+  GroupId: com.azure
+- Name: com.azure+azure-core-management
+  Version: 1.20.1
+  DisplayName: Core - Management - Core
+  ServiceName: Other
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-management_1.20.1/sdk/core/azure-core-management/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-jdk-httpclient
+  Version: 1.4.0
+  DisplayName: azure-core-http-jdk-httpclient
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-jdk-httpclient_1.4.0/sdk/core/azure-core-http-jdk-httpclient/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to enable HTTP/2 with HTTP/1.1 fallback. Clients created without a supplied JDK builder
+    still default to HTTP/1.1.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+
+    #### Bugs Fixed
+
+    - HTTP clients created with a supplied JDK builder now honor its explicit HTTP version instead of silently
+    defaulting to HTTP/1.1.
+  GroupId: com.azure
+- Name: com.azure+azure-core-http-netty
+  Version: 1.18.0
+  DisplayName: Core - Client - HTTP Netty
+  ServiceName: Other
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-core-http-netty_1.18.0/sdk/core/azure-core-http-netty/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `maximumHttpVersion` to select HTTP/1.1 or HTTP/2 with HTTP/1.1 fallback while preserving existing defaults.
+    - Added support for `HttpClientOptions.setMaximumHttpVersion` through the HTTP client provider.
+  GroupId: com.azure
+- Name: com.azure.resourcemanager+azure-resourcemanager-appnetwork
+  Version: 1.0.0
+  DisplayName: Resource Management - App Network
+  ServiceName: App Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-appnetwork_1.0.0/sdk/appnetwork/azure-resourcemanager-appnetwork/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-compute-bulkactions
+  Version: 1.0.0
+  DisplayName: Resource Management - Compute Bulk Actions
+  ServiceName: Compute Bulk Actions
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-compute-bulkactions_1.0.0/sdk/compute/azure-resourcemanager-compute-bulkactions/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-compute-workloadmanager
+  Version: 1.0.0-beta.2
+  DisplayName: Resource Management - Compute Workload Manager
+  ServiceName: Compute Workload Manager
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-compute-workloadmanager_1.0.0-beta.2/sdk/compute/azure-resourcemanager-compute-workloadmanager/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-security-keyvault-administration
+  Version: 4.10.1
+  DisplayName: Key Vault - Administration
+  ServiceName: Key Vault
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-security-keyvault-administration_4.10.1/sdk/keyvault/azure-security-keyvault-administration/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Require absolute pagination links with the same scheme, hostname, and effective port as the configured endpoint.
+    Reverse proxies must return links using the client-facing origin. Hostnames with underscores are still accepted.
+    - Keep authentication challenges and tokens scoped to their origin and preserve request-specific claims across retries.
+  GroupId: com.azure
+- Name: com.azure+azure-security-keyvault-keys
+  Version: 4.13.1
+  DisplayName: Key Vault - Keys
+  ServiceName: Key Vault
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-security-keyvault-keys_4.13.1/sdk/keyvault/azure-security-keyvault-keys/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Require absolute pagination links with the same scheme, hostname, and effective port as the configured endpoint.
+    Reverse proxies must return links using the client-facing origin. Hostnames with underscores are still accepted.
+    - Keep authentication challenges and tokens scoped to their origin and preserve request-specific claims across retries.
+  GroupId: com.azure
+- Name: com.azure+azure-security-keyvault-certificates
+  Version: 4.11.2
+  DisplayName: Key Vault - Certificates
+  ServiceName: Key Vault
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-security-keyvault-certificates_4.11.2/sdk/keyvault/azure-security-keyvault-certificates/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Require absolute pagination links with the same scheme, hostname, and effective port as the configured endpoint.
+    Reverse proxies must return links using the client-facing origin. Hostnames with underscores are still accepted.
+    - Keep authentication challenges and tokens scoped to their origin and preserve request-specific claims across retries.
+  GroupId: com.azure
+- Name: com.azure+azure-security-keyvault-secrets
+  Version: 4.13.2
+  DisplayName: Key Vault - Secrets
+  ServiceName: Key Vault
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-security-keyvault-secrets_4.13.2/sdk/keyvault/azure-security-keyvault-secrets/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Require absolute pagination links with the same scheme, hostname, and effective port as the configured endpoint.
+    Reverse proxies must return links using the client-facing origin. Hostnames with underscores are still accepted.
+    - Keep authentication challenges and tokens scoped to their origin and preserve request-specific claims across retries.
+  GroupId: com.azure
+- Name: com.azure+azure-storage-blob-cryptography
+  Version: 12.36.3
+  DisplayName: Storage - Blobs Cryptography
+  ServiceName: Storage
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-storage-blob-cryptography_12.36.3/sdk/storage/azure-storage-blob-cryptography/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    - Fixed a bug where `requiresEncryption(true)` was not enforced for ranged downloads, `openInputStream`, and
+    `downloadToFile` on `EncryptedBlobClient` and `EncryptedBlobAsyncClient`. These downloads now throw an
+    `IllegalStateException` when the downloaded data is not encrypted, matching full-blob downloads.
+  GroupId: com.azure
+- Name: com.azure.resourcemanager+azure-resourcemanager-dataprotection
+  Version: 1.7.0
+  DisplayName: Resource Management - Data Protection
+  ServiceName: Data Protection
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-dataprotection_1.7.0/sdk/dataprotection/azure-resourcemanager-dataprotection/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-netapp
+  Version: 2.7.0
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-netapp_2.7.0/sdk/netapp/azure-resourcemanager-netapp/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-resourcehealth
+  Version: 1.1.0
+  DisplayName: Resource Management - Resource Health
+  ServiceName: Resource Health
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/azure-resourcemanager-resourcehealth_1.0.0/sdk/resourcehealth/azure-resourcemanager-resourcehealth/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-loganalytics
+  Version: 2.3.0
+  DisplayName: Resource Management - Log Analytics
+  ServiceName: Log Analytics
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-loganalytics_2.3.0/sdk/loganalytics/azure-resourcemanager-loganalytics/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-napsteromniagentapi
+  Version: 1.0.0
+  DisplayName: Resource Management - Napster Omni Agent API
+  ServiceName: Napster Omni Agent API
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-napsteromniagentapi_1.0.0/sdk/napsteromniagentapi/azure-resourcemanager-napsteromniagentapi/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-paloaltonetworks-ngfw
+  Version: 1.4.0-beta.1
+  DisplayName: Resource Management - Palo Alto Networks - Next Generation Firewall
+  ServiceName: Palo Alto Networks
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/azure-resourcemanager-paloaltonetworks-ngfw_1.3.0/sdk/paloaltonetworks/azure-resourcemanager-paloaltonetworks-ngfw/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure.resourcemanager+azure-resourcemanager-containerinstance
+  Version: 2.56.0
+  DisplayName: Resource Management - Container Instances
+  ServiceName: Container Instances
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-containerinstance_2.56.0/sdk/containerinstance/azure-resourcemanager-containerinstance/CHANGELOG.md
+  ChangelogContent: ""
+  GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-ai-agents
+  Version: 2.11.0
+  DisplayName: AI Agents
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-ai-agents_2.11.0/sdk/ai/azure-ai-agents/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added `unpublishAgentFromMicrosoft365` on `AgentsClient` and `AgentsAsyncClient` to remove a published agent from
+    Microsoft 365.
+    - Added preview hosted-agent egress credential rules through `HostedAgentDefinition.setEgressPolicy(...)` and related
+    policy and credential-rule models.
+    - Added preview inbound access-boundary authorization for Microsoft 365 digital workers through
+    `AccessBoundaryAuthorizationScheme` and read-access policy models.
+    - Added `ImageGenTool` options for GIF frame count and `Duration`-typed frame duration, SVG settings, and image
+    complexity, along with new `ImageGenToolModel` values for `gpt-image-2.6` and `chatgpt-image-latest`.
+    - Added `UserConversationSimulationSimulatorType` for default and adversarial user simulation, and cache-write
+    retention details in `ResponseUsageInputTokensDetails`.
+    - Promoted the base `VoiceAgentSubagentConfiguration` from preview; inline subagents remain preview.
+  GroupId: com.azure
+- Name: com.azure+azure-ai-projects
+  Version: 2.11.0
+  DisplayName: AI Projects
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-ai-projects_2.11.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Promoted skill management to GA through `SkillsClient` and `SkillsAsyncClient`, built directly with
+    `AIProjectClientBuilder.buildSkillsClient()` and `buildSkillsAsyncClient()`. Skill requests no longer require a
+    preview feature header.
+    - Promoted `PromptBasedEvaluatorDefinition` and `EndpointBasedEvaluatorDefinition` out of class-level preview.
+    `EndpointBasedEvaluatorDefinition.getSchemaVersion()` and `setSchemaVersion(...)` remain preview.
+    - Added `UserConversationSimulationSimulatorType` to default user-conversation simulation configuration for
+    default or adversarial simulated users.
+
+    #### Breaking Changes
+
+    - Removed `BetaSkillsClient`, `BetaSkillsAsyncClient`, and their beta-builder methods. Use `SkillsClient` and
+    `SkillsAsyncClient` directly; `allowPreview(true)` is not needed for skill operations.
+    - Removed `SkillInlineContent.getAllowedTools()` and `setAllowedTools(...)`; the service no longer supports
+    `allowed_tools` on inline skill content.
+  GroupId: com.azure
 
