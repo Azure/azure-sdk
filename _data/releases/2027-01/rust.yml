@@ -1,0 +1,13 @@
+entries:
+- Name: azure_core_macros
+  Version: 1.0.1
+  DisplayName: Core - Macros
+  ServiceName: core
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_core_macros@1.0.1/sdk/core/azure_core_macros/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed compilation with newer tracing dependencies.
+
