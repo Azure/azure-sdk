@@ -42,9 +42,9 @@
     {% endif %}
     </div>
     {% if item.Support != "" and include.version == "VersionGA" %}
-        <div>Support: <a href="https://aka.ms/azsdk/policies/support">{{ item.Support | capitalize }}</a></div>
+        <div>Support: <a href="https://aka.ms/azsdk/policies/support">{{ item.Support | capitalize | escape }}</a></div>
         {% if item.Support == "deprecated" and item.EOLDate != "" %}
-        <div>Support ends on {{ item.EOLDate }}</div>
+        <div>Support ends on {{ item.EOLDate | escape }}</div>
         {% endif %}
     {% endif %}
 {% endif %}
