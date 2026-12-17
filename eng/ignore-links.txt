@@ -1,4 +1,8 @@
 # Include one full link per line to ignore
+
+# Liquid placeholder in release includes; CI checks resolved URLs in the built site.
+{{ safe_url }}
+
 https://github.com/Azure/azure-sdk-pr
 https://github.com/azure/azure-rest-api-specs-pr
 https://github.com/Azure/azure-sdk-pr/blob/main/onboarding/Core_Concepts.pdf
