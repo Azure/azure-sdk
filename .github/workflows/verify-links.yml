@@ -24,7 +24,9 @@ jobs:
         shell: pwsh
         run: |
           . ./eng/common/scripts/Helpers/git-helpers.ps1
-          $urls = Get-ChangedFiles -SourceCommittish HEAD -TargetCommittish HEAD^ -DiffPath '*.md'
+          # Release includes contain Liquid URLs; CI's Verify Site job checks their rendered HTML.
+          $urls = Get-ChangedFiles -SourceCommittish HEAD -TargetCommittish HEAD^ -DiffPath '*.md' |
+            Where-Object { $_ -notlike '_includes/releases/*' }
           
           if (-not $urls -or $urls.Count -eq 0) {
             Write-Host "No changed markdown files; nothing to verify."
