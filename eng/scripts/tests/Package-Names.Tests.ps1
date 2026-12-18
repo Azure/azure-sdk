@@ -162,12 +162,14 @@ Describe 'Package names (issue 16628)' {
     function Add-TestPackageWorkItem(
       [string]$ServiceName = 'unknown',
       [string]$DisplayName = 'unknown',
-      [int]$ParentId = 102
+      [int]$ParentId = 102,
+      [string]$VersionGroup = '1.2',
+      [int]$Id = 501
     ) {
-      return New-TestWorkItem 501 'Package' "Python - $DisplayName - 1.2" @{
+      return New-TestWorkItem $Id 'Package' "Python - $DisplayName - $VersionGroup" @{
         'Custom.Language' = 'Python'
         'Custom.Package' = 'azure-mgmt-agricultureplatform'
-        'Custom.PackageVersionMajorMinor' = '1.2'
+        'Custom.PackageVersionMajorMinor' = $VersionGroup
         'Custom.PackageDisplayName' = $DisplayName
         'Custom.ServiceName' = $ServiceName
         'Custom.PackageType' = 'mgmt'
@@ -944,6 +946,22 @@ Describe 'Package names (issue 16628)' {
       $exported.DisplayName | Should -BeExactly 'Agriculture Platform - Management'
       $exported.Type | Should -BeExactly 'mgmt'
       $item.fields['Custom.PackageRepoPath'] | Should -BeExactly 'agricultureplatform'
+    }
+
+    It 'backfills the path from a preview work item when a Needs Review row also has a GA version' {
+      $row = $script:csvRows[0]
+      $row.VersionPreview = '1.3.0b1'
+      $script:syncTags[$row.Package].Versions += (ToSemVer '1.3.0b1' '01/03/2025')
+      $gaItem = Add-TestPackageWorkItem
+      $gaItem.fields['Custom.PackageRepoPath'] = 'NA'
+      $previewItem = Add-TestPackageWorkItem -VersionGroup '1.3' -Id 502
+
+      RefreshItems
+
+      $exported = $script:csvWrites[0].Packages[0]
+      $exported.RepoPath | Should -BeExactly 'agricultureplatform'
+      $exported.Notes | Should -BeExactly 'Needs Review'
+      $previewItem.fields['Custom.PackageRepoPath'] | Should -BeExactly 'agricultureplatform'
     }
 
     It 'keeps a known CSV path when the work item has a different path' {

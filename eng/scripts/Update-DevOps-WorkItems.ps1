@@ -263,10 +263,8 @@ function RefreshItems()
             continue
           }
 
-          $csvEntryVersion = $csvEntry.VersionGA
-          if (!$csvEntryVersion) { $csvEntryVersion = $csvEntry.VersionPreview }
-          if (!$csvEntryVersion.StartsWith($verMajorMinor)) {
-            Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Detected package work item with different version('$csvEntryVersion') then in CSV, so skipping it."
+          if (!(PackageMatchesVersionGroup $csvEntry $verMajorMinor)) {
+            Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Package work item matches neither the CSV GA version ('$($csvEntry.VersionGA)') nor preview version ('$($csvEntry.VersionPreview)'), so skipping it."
             continue
           }
 
