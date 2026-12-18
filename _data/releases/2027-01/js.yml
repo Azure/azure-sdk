@@ -203,4 +203,14 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/confluent/arm-confluent/CHANGELOG.md
   ChangelogContent: ""
+- Name: '@azure/web-pubsub'
+  Version: 1.2.1
+  DisplayName: Web PubSub
+  ServiceName: Web PubSub
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-js/tree/@azure/web-pubsub_1.2.1/sdk/web-pubsub/web-pubsub/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    - Reject `.` and `..` as URL path parameters and encode hub names consistently in client access URLs and token audiences.
 
