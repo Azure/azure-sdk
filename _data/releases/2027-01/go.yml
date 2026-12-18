@@ -207,4 +207,66 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/elastic/armelastic/v3.1.0-beta.1/sdk/resourcemanager/elastic/armelastic/CHANGELOG.md
   ChangelogContent: ""
+- Name: sdk/messaging/azwebpubsub
+  Version: 0.1.2
+  DisplayName: Web PubSub
+  ServiceName: Web PubSub
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/messaging/azwebpubsub/v0.1.2/sdk/messaging/azwebpubsub/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    * Added stricter validation for URL path parameters.
+    * Fixed `GenerateClientAccessURL` panicking when `options` is `nil` and the client was created with `NewClient`.
+    * Fixed `GenerateClientAccessURL` failing with `MinutesToExpire must be greater than 0` when `ExpirationTimeInMinutes` was not set and the client was created with `NewClient`. It now defaults to 60 minutes, matching `NewClientFromConnectionString`.
+    * Fixed `GenerateClientAccessURL` producing a malformed audience and client URL (for example `wss://<host>client/hubs/<hub>`) when the endpoint passed to `NewClient` has no trailing slash.
+    * `GenerateClientAccessURL` now validates a negative `ExpirationTimeInMinutes` on both credential types.
+- Name: sdk/resourcemanager/costmanagement/armcostmanagement
+  Version: 3.1.0
+  DisplayName: Resource Management - Cost Management
+  ServiceName: Cost Management
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/costmanagement/armcostmanagement/v3.1.0/sdk/resourcemanager/costmanagement/armcostmanagement/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/quota/armquota
+  Version: 2.1.0-beta.1
+  DisplayName: Resource Management - Quota
+  ServiceName: Quota
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/quota/armquota/v2.1.0-beta.1/sdk/resourcemanager/quota/armquota/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/appservice/armappservice
+  Version: 6.1.0
+  DisplayName: Resource Management - App Service
+  ServiceName: App Service
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/appservice/armappservice/v6.1.0/sdk/resourcemanager/appservice/armappservice/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/iotoperations/armiotoperations
+  Version: 1.3.0
+  DisplayName: Resource Management - IoT Operations
+  ServiceName: IoT
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/iotoperations/armiotoperations/v1.3.0/sdk/resourcemanager/iotoperations/armiotoperations/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/deviceregistry/armdeviceregistry
+  Version: 3.0.0
+  DisplayName: Resource Management - Device Registry
+  ServiceName: IoT
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/deviceregistry/armdeviceregistry/v3.0.0/sdk/resourcemanager/deviceregistry/armdeviceregistry/CHANGELOG.md
+  ChangelogContent: ""
+- Name: sdk/resourcemanager/deviceregistry/armdeviceregistrysoftwareupdate
+  Version: 0.1.0
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-go/tree/sdk/resourcemanager/deviceregistry/armdeviceregistrysoftwareupdate/v0.1.0/sdk/resourcemanager/deviceregistry/armdeviceregistrysoftwareupdate/CHANGELOG.md
+  ChangelogContent: ""
 
