@@ -918,6 +918,59 @@ Describe 'Package names (issue 16628)' {
         Should -BeExactly 'Agriculture Platform - Management | Agriculture Platform' -Because 'Needs Review rows must inherit known WI names rather than exporting unknown over them'
     }
 
+    It 'backfills RepoPath=<RepoPath> with Notes=<Notes> without changing other metadata precedence' -ForEach @(
+      @{ RepoPath = 'NA'; Notes = ''; Version = '1.2.0b1' }
+      @{ RepoPath = 'NA'; Notes = 'Reviewed names'; Version = '1.2.0' }
+      @{ RepoPath = ''; Notes = ''; Version = '1.2.0' }
+    ) {
+      $row = $script:csvRows[0]
+      if ($Version -eq '1.2.0b1') {
+        $row.VersionGA = ''
+        $row.VersionPreview = $Version
+        $script:syncTags[$row.Package].Versions = @((ToSemVer $Version '01/02/2025'))
+      }
+      $row.RepoPath = $RepoPath
+      $row.Notes = $Notes
+      $row.DisplayName = 'Agriculture Platform - Management'
+      $row.ServiceName = 'Agriculture Platform'
+      $item = Add-TestPackageWorkItem
+      $item.fields['Custom.PackageType'] = 'client'
+
+      RefreshItems
+
+      $exported = $script:csvWrites[0].Packages[0]
+      $exported.RepoPath | Should -BeExactly 'agricultureplatform'
+      $exported.Notes | Should -BeExactly $Notes
+      $exported.DisplayName | Should -BeExactly 'Agriculture Platform - Management'
+      $exported.Type | Should -BeExactly 'mgmt'
+      $item.fields['Custom.PackageRepoPath'] | Should -BeExactly 'agricultureplatform'
+    }
+
+    It 'keeps a known CSV path when the work item has a different path' {
+      $script:csvRows[0].RepoPath = 'reviewed-directory'
+      $item = Add-TestPackageWorkItem
+
+      RefreshItems
+
+      $script:csvWrites[0].Packages[0].RepoPath | Should -BeExactly 'reviewed-directory'
+      $item.fields['Custom.PackageRepoPath'] | Should -BeExactly 'reviewed-directory'
+    }
+
+    It 'does not use a historical work item to backfill the current CSV path or erase its own path' {
+      $row = $script:csvRows[0]
+      $row.VersionGA = '1.20.0'
+      $row.Notes = ''
+      $item = Add-TestPackageWorkItem
+      $item.fields['Custom.PackageRepoPath'] = 'historical-directory'
+      $script:syncTags[$row.Package].Versions = @((ToSemVer '1.20.0' '01/02/2025'))
+      Mock GetWorkItemRelatedLinkIds { return @() }
+
+      RefreshItems
+
+      $script:csvWrites[0].Packages[0].RepoPath | Should -BeExactly 'NA'
+      $item.fields['Custom.PackageRepoPath'] | Should -BeExactly 'historical-directory'
+    }
+
     It 'round-trips human-reviewed CSV names with Notes=<Notes> on repeated sync' -ForEach @(
       @{ Notes = 'Needs Review' }
       @{ Notes = 'Reviewed, preserve "Platform" branding' }
