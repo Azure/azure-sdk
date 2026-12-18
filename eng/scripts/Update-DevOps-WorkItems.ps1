@@ -142,9 +142,10 @@ function GetVersionInfo($pkgLang, $pkgNameKey, $verMajorMinor)
   return $allVersions[$pkgLang][$pkgNameKey].VersionGroups[$verMajorMinor]
 }
 
-function PackageMatchesVersionGroup($pkg, $versionGroupToCheck)
+function PackageMatchesVersionGroup($pkg, $versionGroupToCheck, [switch]$PreferGA)
 {
-  foreach ($version in @($pkg.VersionGA, $pkg.VersionPreview)) {
+  $versions = if ($PreferGA -and $pkg.VersionGA) { $pkg.VersionGA } else { @($pkg.VersionGA, $pkg.VersionPreview) }
+  foreach ($version in $versions) {
     if ($version -and ($version -eq $versionGroupToCheck -or $version.StartsWith("$versionGroupToCheck."))) {
       return $true
     }
@@ -160,6 +161,11 @@ function Get-CatalogRepoPath($packageName, $workItemRepoPath)
     return ($linkTemplates["source_url_template"] -replace "item.RepoPath", $workItemRepoPath) -replace "item.TrimmedPackage", $trimmedPackage
   }
   return $workItemRepoPath
+}
+
+function Test-RepoPathBackfill($pkg, $workItemRepoPath)
+{
+  return (!$pkg.RepoPath -or $pkg.RepoPath -eq "NA") -and $workItemRepoPath -and $workItemRepoPath -ne "NA"
 }
 
 function ParseVersionsFromTags($versionsFromTags, $existingShippedVersionSet)
@@ -235,6 +241,7 @@ function RefreshItems()
     $pkgInfo = GetVersionInfo $pkgLang $pkgNameKey
     $pkg = $null
     $versions = $null
+    $workItemRepoPath = $pkgWI.fields["Custom.PackageRepoPath"]
 
     # If the csv entry is marked as "Needs Review" we want to prefer the data in the workitem over the data in csv
     if ($pkgInfo -and $pkgInfo.PackageInfo.Notes -ne "Needs Review")
@@ -263,8 +270,16 @@ function RefreshItems()
             continue
           }
 
-          if (!(PackageMatchesVersionGroup $csvEntry $verMajorMinor)) {
-            Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Package work item matches neither the CSV GA version ('$($csvEntry.VersionGA)') nor preview version ('$($csvEntry.VersionPreview)'), so skipping it."
+          if (!(PackageMatchesVersionGroup $csvEntry $verMajorMinor -PreferGA)) {
+            # A preview can supply a missing path without taking over GA metadata.
+            if (PackageMatchesVersionGroup $csvEntry $verMajorMinor) {
+              if (Test-RepoPathBackfill $csvEntry $workItemRepoPath) {
+                $csvEntry.RepoPath = Get-CatalogRepoPath $csvEntry.Package $workItemRepoPath
+              }
+            }
+            else {
+              Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Package work item matches neither the CSV GA version ('$($csvEntry.VersionGA)') nor preview version ('$($csvEntry.VersionPreview)'), so skipping it."
+            }
             continue
           }
 
@@ -314,8 +329,7 @@ function RefreshItems()
     }
 
     $pkgForWorkItem = $pkg
-    $workItemRepoPath = $pkgWI.fields["Custom.PackageRepoPath"]
-    if ((!$pkg.RepoPath -or $pkg.RepoPath -eq "NA") -and $workItemRepoPath -and $workItemRepoPath -ne "NA") {
+    if (Test-RepoPathBackfill $pkg $workItemRepoPath) {
       if (PackageMatchesVersionGroup $pkg $verMajorMinor) {
         $pkg.RepoPath = Get-CatalogRepoPath $pkg.Package $workItemRepoPath
       }

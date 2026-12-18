@@ -948,19 +948,31 @@ Describe 'Package names (issue 16628)' {
       $item.fields['Custom.PackageRepoPath'] | Should -BeExactly 'agricultureplatform'
     }
 
-    It 'backfills the path from a preview work item when a Needs Review row also has a GA version' {
+    It 'backfills the preview path without replacing GA metadata (preview first: <PreviewFirst>)' -ForEach @(
+      @{ PreviewFirst = $false }
+      @{ PreviewFirst = $true }
+    ) {
       $row = $script:csvRows[0]
       $row.VersionPreview = '1.3.0b1'
       $script:syncTags[$row.Package].Versions += (ToSemVer '1.3.0b1' '01/03/2025')
-      $gaItem = Add-TestPackageWorkItem
+      $gaItem = Add-TestPackageWorkItem 'Agriculture Platform' 'Agriculture Platform - Management' 202
       $gaItem.fields['Custom.PackageRepoPath'] = 'NA'
       $previewItem = Add-TestPackageWorkItem -VersionGroup '1.3' -Id 502
+      $previewItem.fields['Custom.PackageType'] = 'client'
+      $previewItem.fields['Custom.PackageTypeNewLibrary'] = $false
+      $script:previewFirst = $PreviewFirst
+      Mock GetCachedPackageWorkItems { $packageWorkItems.Values | Sort-Object id -Descending:$script:previewFirst }
 
       RefreshItems
 
       $exported = $script:csvWrites[0].Packages[0]
       $exported.RepoPath | Should -BeExactly 'agricultureplatform'
       $exported.Notes | Should -BeExactly 'Needs Review'
+      $exported.Type | Should -BeExactly 'mgmt'
+      $exported.New | Should -BeExactly 'true'
+      $previewItem.fields['Custom.PackageDisplayName'] | Should -BeExactly 'unknown'
+      $previewItem.fields['Custom.PackageType'] | Should -BeExactly 'client'
+      $previewItem.fields['Custom.PackageTypeNewLibrary'] | Should -BeFalse
       $previewItem.fields['Custom.PackageRepoPath'] | Should -BeExactly 'agricultureplatform'
     }
 
