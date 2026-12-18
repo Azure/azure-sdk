@@ -142,16 +142,30 @@ function GetVersionInfo($pkgLang, $pkgNameKey, $verMajorMinor)
   return $allVersions[$pkgLang][$pkgNameKey].VersionGroups[$verMajorMinor]
 }
 
-function PackageMatchesVersionGroup($pkg, $versionGroupToCheck)
+function PackageMatchesVersionGroup($pkg, $versionGroupToCheck, [switch]$PreferGA)
 {
-  if ($pkg.VersionGA -and $pkg.VersionGA.StartsWith($versionGroupToCheck)) {
-    return $true
-  }
-
-  if ($pkg.VersionPreview -and $pkg.VersionPreview.StartsWith($versionGroupToCheck)) {
-    return $true
+  $versions = if ($PreferGA -and $pkg.VersionGA) { $pkg.VersionGA } else { @($pkg.VersionGA, $pkg.VersionPreview) }
+  foreach ($version in $versions) {
+    if ($version -and ($version -eq $versionGroupToCheck -or $version.StartsWith("$versionGroupToCheck."))) {
+      return $true
+    }
   }
   return $false
+}
+
+function Get-CatalogRepoPath($packageName, $workItemRepoPath)
+{
+  if ($packageName.StartsWith("@azure-rest") -and !$workItemRepoPath.StartsWith("https")) {
+    $linkTemplates = GetLinkTemplates "js"
+    $trimmedPackage = $packageName -replace "@azure-rest/(.*)", "`$1-rest"
+    return ($linkTemplates["source_url_template"] -replace "item.RepoPath", $workItemRepoPath) -replace "item.TrimmedPackage", $trimmedPackage
+  }
+  return $workItemRepoPath
+}
+
+function Test-RepoPathBackfill($pkg, $workItemRepoPath)
+{
+  return (!$pkg.RepoPath -or $pkg.RepoPath -eq "NA") -and $workItemRepoPath -and $workItemRepoPath -ne "NA"
 }
 
 function ParseVersionsFromTags($versionsFromTags, $existingShippedVersionSet)
@@ -227,6 +241,7 @@ function RefreshItems()
     $pkgInfo = GetVersionInfo $pkgLang $pkgNameKey
     $pkg = $null
     $versions = $null
+    $workItemRepoPath = $pkgWI.fields["Custom.PackageRepoPath"]
 
     # If the csv entry is marked as "Needs Review" we want to prefer the data in the workitem over the data in csv
     if ($pkgInfo -and $pkgInfo.PackageInfo.Notes -ne "Needs Review")
@@ -255,10 +270,16 @@ function RefreshItems()
             continue
           }
 
-          $csvEntryVersion = $csvEntry.VersionGA
-          if (!$csvEntryVersion) { $csvEntryVersion = $csvEntry.VersionPreview }
-          if (!$csvEntryVersion.StartsWith($verMajorMinor)) {
-            Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Detected package work item with different version('$csvEntryVersion') then in CSV, so skipping it."
+          if (!(PackageMatchesVersionGroup $csvEntry $verMajorMinor -PreferGA)) {
+            # A preview can supply a missing path without taking over GA metadata.
+            if (PackageMatchesVersionGroup $csvEntry $verMajorMinor) {
+              if (Test-RepoPathBackfill $csvEntry $workItemRepoPath) {
+                $csvEntry.RepoPath = Get-CatalogRepoPath $csvEntry.Package $workItemRepoPath
+              }
+            }
+            else {
+              Write-Warning "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - Package work item matches neither the CSV GA version ('$($csvEntry.VersionGA)') nor preview version ('$($csvEntry.VersionPreview)'), so skipping it."
+            }
             continue
           }
 
@@ -271,29 +292,6 @@ function RefreshItems()
           }
           if ($csvEntry.ServiceName -in @("unknown", "Unknown Service")) {
             $csvEntry.ServiceName = $pkgWI.fields["Custom.ServiceName"]
-          }
-
-          if ($pkgWI.fields["Custom.PackageRepoPath"] -and (!$csvEntry.RepoPath -or "NA" -eq $csvEntry.RepoPath))
-          {
-            # @azure-rest packages have unique repo path formatting so we need create a custom template for them
-            if ($csvEntry.Package.StartsWith("@azure-rest") -and !$pkgWI.fields["Custom.PackageRepoPath"].StartsWith("https"))
-            {
-              $jsLinkTemplates = GetLinkTemplates "js"
-
-              $repoPath = $jsLinkTemplates["source_url_template"]
-
-              # this assumes that the previous PackageRepoPath is the service directory which is generally the case when first created
-              $repoPath = $repoPath -replace "item.RepoPath", $pkgWI.fields["Custom.PackageRepoPath"]
-
-              # this assumes that the item.TrimmedPackage parameter in the template needs to be remove the scope and add "-rest" to end
-              $repoPath = $repoPath -replace "item.TrimmedPackage", ($csvEntry.Package -replace "@azure-rest/(.*)", "`$1-rest")
-
-              $csvEntry.RepoPath = $repoPath
-            }
-            else
-            {
-              $csvEntry.RepoPath = $pkgWI.fields["Custom.PackageRepoPath"]
-            }
           }
 
           if (!$csvEntry.RepoPath) {
@@ -330,9 +328,21 @@ function RefreshItems()
       }
     }
 
+    $pkgForWorkItem = $pkg
+    if (Test-RepoPathBackfill $pkg $workItemRepoPath) {
+      if (PackageMatchesVersionGroup $pkg $verMajorMinor) {
+        $pkg.RepoPath = Get-CatalogRepoPath $pkg.Package $workItemRepoPath
+      }
+      else {
+        # Preserve the work item's path without copying a different version's path into the catalog.
+        $pkgForWorkItem = $pkg.PSObject.Copy()
+        $pkgForWorkItem.RepoPath = $workItemRepoPath
+      }
+    }
+
     Write-Verbose "[$($pkgWI.id)]$pkgLang - $pkgNameKey($verMajorMinor) - '$($pkgWI.fields['System.State'])'"
 
-    $updatedWI = CreateOrUpdatePackageWorkItem (Get-LanguageName $pkgLang) $pkg $verMajorMinor $pkgWI
+    $updatedWI = CreateOrUpdatePackageWorkItem (Get-LanguageName $pkgLang) $pkgForWorkItem $verMajorMinor $pkgWI
     $updatedWI = UpdateShippedPackageVersions $updatedWI $versions
 
     # Collect all the versions
