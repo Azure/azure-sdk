@@ -406,4 +406,12 @@ entries:
     - The async connection now raises `ConnectionClosed` with the server's close reason when the WebSocket is closed, instead of an empty reason ([#45555](https://github.com/Azure/azure-sdk-for-python/issues/45555)).
     - A WebSocket `CLOSING` message now ends `recv()` and iteration with `ConnectionClosed`, instead of logging "Unexpected WebSocket message type" and raising a misleading code `1006` "Empty WebSocket frame" error ([#45555](https://github.com/Azure/azure-sdk-for-python/issues/45555)).
     - Voice Live tracing now records only non-sensitive MCP tool metadata without changing the session or response configuration sent to the service.
+- Name: azure-mgmt-containerservice
+  Version: 41.10.0
+  DisplayName: Resource Management - Container Service
+  ServiceName: Container Service
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-containerservice_41.10.0/sdk/containerservice/azure-mgmt-containerservice/CHANGELOG.md
+  ChangelogContent: ""
 
