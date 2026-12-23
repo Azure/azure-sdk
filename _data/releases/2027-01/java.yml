@@ -277,4 +277,16 @@ entries:
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure.resourcemanager+azure-resourcemanager-datatransfer_1.0.0-beta.3/sdk/datatransfer/azure-resourcemanager-datatransfer/CHANGELOG.md
   ChangelogContent: ""
   GroupId: com.azure.resourcemanager
+- Name: com.azure+azure-ai-voicelive
+  Version: 1.1.2
+  DisplayName: Voice Live
+  ServiceName: Cognitive Services
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-java/tree/com.azure+azure-ai-voicelive_1.1.2/sdk/voicelive/azure-ai-voicelive/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Limit MCP tool definitions in telemetry to the tool type and server label.
+  GroupId: com.azure
 
