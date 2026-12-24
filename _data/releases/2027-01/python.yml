@@ -47,4 +47,379 @@ entries:
   Hidden: false
   ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-resource-deploymentstacks_1.0.1/sdk/resources/azure-mgmt-resource-deploymentstacks/CHANGELOG.md
   ChangelogContent: ""
+- Name: azure-cosmos
+  Version: 4.17.2
+  DisplayName: Cosmos DB
+  ServiceName: Cosmos DB
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-cosmos_4.17.2/sdk/cosmos/azure-cosmos/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    * Fixed streaming cross-partition queries widening logical ranges during partition merges, and prematurely exhausting split recovery while routing metadata is stale, in sync and async clients. See [PR 50379](https://github.com/Azure/azure-sdk-for-python/pull/50379).
+    * Fixed intermittent `RuntimeError: OrderedDict mutated during iteration` in synchronous queries when another application request or background endpoint health check updates response headers on the same client.
+    See [PR 50372](https://github.com/Azure/azure-sdk-for-python/pull/50372).
+    * Fixed duplicate or missing query results during partition splits, including cascading splits and recovery after consumed pages, in sync and async clients. See [PR 50223](https://github.com/Azure/azure-sdk-for-python/pull/50223).
+    * Fixed per-range queries retrying retired partition IDs after routing metadata refresh in sync and async clients. See [PR 50223](https://github.com/Azure/azure-sdk-for-python/pull/50223).
+    * Fixed hybrid-search reciprocal rank fusion (RRF) results being ranked incorrectly when component scores are tied.
+    Each result now receives a unique ordinal rank, with deterministic tie-breaking based on the decoded document ID
+    portion of `_rid`. See [PR 49623](https://github.com/Azure/azure-sdk-for-python/pull/49623).
+- Name: azure-ai-projects
+  Version: 2.12.1
+  DisplayName: AI Projects
+  ServiceName: Cognitive Services
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-projects_2.12.1/sdk/ai/azure-ai-projects/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    * Fixed a security issue in the voice agent WebSocket clients.
+- Name: azure-mgmt-aigateway
+  Version: 1.0.0
+  DisplayName: Resource Management - AI Gateway
+  ServiceName: AI Gateway
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-aigateway_1.0.0/sdk/apimanagement/azure-mgmt-aigateway/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-costmanagement
+  Version: 5.1.0
+  DisplayName: Resource Management - Cost Management
+  ServiceName: Cost Management
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-costmanagement_5.1.0/sdk/costmanagement/azure-mgmt-costmanagement/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-resiliencemanagement
+  Version: 1.1.0b1
+  DisplayName: Resource Management - Resilience Management
+  ServiceName: Resilience Management
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-resiliencemanagement_1.1.0b1/sdk/resiliencemanagement/azure-mgmt-resiliencemanagement/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-managedops
+  Version: 1.0.0b3
+  DisplayName: Resource Management - ManagedOps
+  ServiceName: ManagedOps
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-managedops_1.0.0b3/sdk/managedops/azure-mgmt-managedops/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-agentserver-invocations
+  Version: 1.4.0
+  DisplayName: AI Agent Server - Invocations
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-invocations_1.4.0/sdk/agentserver/azure-ai-agentserver-invocations/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Report the platform's public session name in HTTP, streaming, WebSocket,
+    Voice, and durable-task telemetry without changing handler-visible session
+    IDs, response headers, or task IDs.
+    - Omit exception details from streaming and HTTP invocation telemetry when
+    sensitive-data capture is disabled.
+- Name: azure-mgmt-managednetworkfabric
+  Version: 3.0.0b1
+  DisplayName: Resource Management - Managed Network Fabric
+  ServiceName: Managed Network Fabric
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-managednetworkfabric_3.0.0b1/sdk/managednetworkfabric/azure-mgmt-managednetworkfabric/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-ml
+  Version: 1.36.0
+  DisplayName: Machine Learning
+  ServiceName: Machine Learning
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-ml_1.36.0/sdk/ml/azure-ai-ml/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+    - Fixed `MLClient.models.get()` for registry models returning `system_metadata` as `None` even when the model has system metadata.
+    - Validated datastore storage account names before creating storage clients.
+    - Fixed artifact cache path validation for component `additional_includes` on Python 3.15.
+    - Validated Azure DevOps artifact organization URLs and feed scopes before downloading component `additional_includes`. On Windows, downloads support Azure CLI executables, MSI and ZIP installs (including Scoop), and `az.bat` in pip or conda environments with their own Python. If an unsupported wrapper is found first, put the supported Azure CLI launcher's directory ahead of it on `PATH`. Cached artifacts do not require Azure CLI.
+    - Fixed online and batch endpoint `invoke()` to build request headers for each call.
+    - Fixed `MLClient.jobs.download()` to keep each named output inside the `named-outputs` folder of the download path. Outputs whose names would place them elsewhere are skipped with a warning.
+    - Local jobs now validate Execution Service payloads and reject redirects when requesting the run bundle.
+    - Changed component and artifact on-disk caches to use a directory that only the current user can access. On Windows, the caches are now in the local application data folder.
+    - Validated that workspace discovery and API URLs are HTTPS Azure Machine Learning endpoints for the current cloud before sending authenticated requests. Workspaces whose URLs are on another domain now raise `ValidationException`; to use such endpoints, create `MLClient` with `cloud` and `cloud_metadata` for a custom cloud.
+    - Fixed `.amlignore` and `.gitignore` rules not applying to files in symlinked folders when uploading local folders.
+    - Fixed `ComponentOperations.prepare_for_sign()` listing files that ignore rules exclude from the uploaded code.
+    - Validated the resource provider URL from registry discovery before sending authenticated registry requests. Registries whose URL isn't an HTTPS Azure Machine Learning URL for the current cloud now raise `ValidationException`. `MLClient.deployment_templates` now uses the default endpoint when registry discovery returns an invalid region name.
+    - Validated endpoint scoring URIs before sending Microsoft Entra tokens to them. `BatchEndpointOperations.invoke()`, and `OnlineEndpointOperations.invoke()` when it sends a Microsoft Entra token (`aad_token` authentication), now raise `ValidationException` if the scoring URI isn't an HTTPS URL on the Azure Machine Learning inference or API domain of the current cloud. Online endpoints that use key or `aml_token` authentication, including Kubernetes online endpoints, are unchanged.
+    - `BatchEndpointOperations.list_jobs()` and `BatchDeploymentOperations.list_jobs()` now only follow next page links on the host of the first page, and local job runs only send their token to an Execution Service URL on an Azure Machine Learning domain of the current cloud. Other URLs raise `ValidationException`. To run local jobs in the Azure Machine Learning test environments (`api.azureml-test.ms` and `experiments.azureml-test.net`) through the public cloud, set the environment variable `AZUREML_ALLOW_TEST_ENVIRONMENT_URLS=true`.
+    - Validate local artifact paths stay within the spec root. When loading entities from YAML spec files, local paths such as `path`, `code`, `conda_file`, `build.path`, `additional_includes` (including internal components' `.additional_includes` files and `flow.dag.yaml` files referenced from flow `run.yaml` files), internal component environment dependency files (`conda_dependencies_file`, `pip_requirements_file` and `file:` dockerfiles), local job and pipeline input paths, referenced component files and `file:` YAML references (including `--set` overrides) must now resolve inside the git repository containing the top-level spec file, or inside the spec file's directory if it isn't in a git repository. Values are only exempted when they are remote references (for example `azureml://`, `https://`, `wasbs://`, `abfss://`, ARM ids or `runs:/` URIs). Uploads, content hashing and additional include copies also reject symbolic links whose targets are outside both the uploaded (or copied) folder and the spec root, and `.amlignore` rules are applied before following symbolic links. Symbolic links in downloaded artifact additional includes must stay within the artifact download folder. This symbolic link check also applies to entities constructed in Python (for example `command(code=...)`, `Data(path=...)`, `Model(path=...)` or components in DSL pipelines), which have no spec root: their local folders can no longer contain symbolic links that point outside of the uploaded folder unless the opt-in below is set. Local job input paths of jobs and components loaded from spec files are checked again when they are uploaded on submission. This may break specs that intentionally reference files outside their repository; set the environment variable `AZUREML_ALLOW_EXTERNAL_ARTIFACT_PATHS=true` to restore the previous behavior. Credential files (`ssh_settings.ssh_private_key_file` of virtual machine computes, `kerberos_keytab` and `hdfs_server_certificate` of HDFS datastores) are deliberately exempt, as they commonly live outside of the repository.
+
+    #### Features Added
+    - Added experimental `MLClient.data.resolve_path()` to resolve AML datastore paths to Blob HTTPS or ADLS Gen2/OneLake ABFSS locations, preserving Blob-backed MLTable sources and transformations.
+- Name: azure-mgmt-frontdoor
+  Version: 2.1.0
+  DisplayName: Resource Management - Front Door
+  ServiceName: Front Door
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-frontdoor_2.1.0/sdk/network/azure-mgmt-frontdoor/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-elastic
+  Version: 3.1.0b1
+  DisplayName: Resource Management - Elastic
+  ServiceName: Elastic
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-elastic_3.1.0b1/sdk/elastic/azure-mgmt-elastic/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-eventgrid
+  Version: 10.5.0b3
+  DisplayName: Resource Management - Event Grid
+  ServiceName: Event Grid
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-eventgrid_10.5.0b3/sdk/eventgrid/azure-mgmt-eventgrid/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-quota
+  Version: 3.1.0b1
+  DisplayName: Resource Management - Quota
+  ServiceName: Quota
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-quota_3.1.0b1/sdk/quota/azure-mgmt-quota/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-advisor
+  Version: 10.0.0b3
+  DisplayName: Resource Management - Advisor
+  ServiceName: Advisor
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-advisor_10.0.0b3/sdk/advisor/azure-mgmt-advisor/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-confluent
+  Version: 3.0.0b3
+  DisplayName: Resource Management - Confluent
+  ServiceName: Confluent
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-confluent_3.0.0b3/sdk/confluent/azure-mgmt-confluent/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-agentserver-core
+  Version: 2.4.0
+  DisplayName: AI Agent Server - Core
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-core_2.4.0/sdk/agentserver/azure-ai-agentserver-core/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Report the platform's public session name in HTTP and WebSocket telemetry.
+    Preserve it across resumed and recovered durable tasks without changing
+    handler-visible session IDs, response headers, or durable task keys.
+    - Preserve recoverable work across restore retries and shutdown, and prevent
+    duplicate task execution during concurrent recovery and submission.
+    - Omit exception details from invocation telemetry when sensitive-data capture
+    is disabled, and preserve explicit Agent Card identity on A2A spans.
+
+    #### Features Added
+
+    - Defer enabled resilient tasks during memory snapshot capture when
+    `FOUNDRY_MEMORY_SNAPSHOT_ENABLED=true`. Allow submissions from
+    `after_restore_handler` and start automatic recovery after the callback.
+    Cold startup and protocol-specific opt-out are unchanged.
+- Name: azure-mgmt-carbonoptimization
+  Version: 1.1.0b1
+  DisplayName: Resource Management - Carbon Optimization
+  ServiceName: Carbon Optimization
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-carbonoptimization_1.1.0b1/sdk/carbonoptimization/azure-mgmt-carbonoptimization/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-dataprotection
+  Version: 2.4.0b1
+  DisplayName: Resource Management - Data Protection
+  ServiceName: Data Protection
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-dataprotection_2.4.0b1/sdk/dataprotection/azure-mgmt-dataprotection/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-windows365serviceconnector
+  Version: 1.0.0b1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-windows365serviceconnector_1.0.0b1/sdk/windows365/azure-mgmt-windows365serviceconnector/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-iotfirmwaredefense
+  Version: 2.1.0b1
+  DisplayName: Resource Management - IoT Firmware Defense
+  ServiceName: IoT
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-iotfirmwaredefense_2.1.0b1/sdk/iotfirmwaredefense/azure-mgmt-iotfirmwaredefense/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-enclave
+  Version: 2.0.0b1
+  DisplayName: Resource Management - Enclave
+  ServiceName: Enclave
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-enclave_2.0.0b1/sdk/enclave/azure-mgmt-enclave/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-azurestackhcivm
+  Version: 1.0.0b2
+  DisplayName: Resource Management - Azure Stack HCI VM
+  ServiceName: Azure Stack HCI VM
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-azurestackhcivm_1.0.0b2/sdk/azurestackhci/azure-mgmt-azurestackhcivm/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-workloadorchestration
+  Version: 1.0.0b2
+  DisplayName: Resource Management - Workload Orchestration
+  ServiceName: Workload Orchestration
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-workloadorchestration_1.0.0b2/sdk/workloadorchestration/azure-mgmt-workloadorchestration/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-sql
+  Version: 5.0.0b3
+  DisplayName: Resource Management - SQL
+  ServiceName: SQL
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-sql_5.0.0b3/sdk/sql/azure-mgmt-sql/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-ai-agentserver-responses
+  Version: 2.5.0
+  DisplayName: AI Agent Server - Responses
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-agentserver-responses_2.5.0/sdk/agentserver/azure-ai-agentserver-responses/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Report the platform's public session name in foreground, streaming,
+    background, and recovered response telemetry without changing
+    handler-visible session IDs, response headers, or task IDs.
+    - Remove the caller-scoped runtime record when deferred resilient task
+    activation fails before execution starts.
+- Name: azure-mgmt-purestorageblock
+  Version: 1.1.0
+  DisplayName: Resource Management - Pure Storage Block
+  ServiceName: Pure Storage Block
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-purestorageblock_1.1.0/sdk/purestorageblock/azure-mgmt-purestorageblock/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-deviceregistry
+  Version: 2.0.0
+  DisplayName: Resource Management - Device Registry
+  ServiceName: Device Registry
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-deviceregistry_2.0.0/sdk/deviceregistry/azure-mgmt-deviceregistry/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-iotoperations
+  Version: 1.3.0
+  DisplayName: Resource Management - IoT Operations
+  ServiceName: IoT
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-iotoperations_1.3.0/sdk/iotoperations/azure-mgmt-iotoperations/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-web
+  Version: 11.1.0
+  DisplayName: Resource Management - App Service
+  ServiceName: App Service
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-web_11.1.0/sdk/appservice/azure-mgmt-web/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-netapp
+  Version: 19.2.0b1
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-netapp_19.2.0b1/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-marketplaceprofessionalservice
+  Version: 1.0.0b1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-marketplaceprofessionalservice_1.0.0b1/sdk/marketplace/azure-mgmt-marketplaceprofessionalservice/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-marketplacesaas
+  Version: 1.0.0b1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-marketplacesaas_1.0.0b1/sdk/marketplace/azure-mgmt-marketplacesaas/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-maps
+  Version: 3.0.0
+  DisplayName: Resource Management - Maps
+  ServiceName: Maps
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-maps_3.0.0/sdk/maps/azure-mgmt-maps/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-datatransfer
+  Version: 1.0.0b3
+  DisplayName: Resource Management - Azure Data Transfer
+  ServiceName: Azure Data Transfer
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/0131b83c1c636a42197e42f29f4f77888650e3cc/sdk/azuredatatransfer/azure-mgmt-datatransfer/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-messaging-webpubsubservice
+  Version: 1.3.1
+  DisplayName: Web PubSub
+  ServiceName: Web PubSub
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-messaging-webpubsubservice_1.3.1/sdk/webpubsub/azure-messaging-webpubsubservice/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Added stricter validation for URL path parameters.
+    - Fixed hub name encoding in client access URLs and token audiences.
+- Name: azure-ai-voicelive
+  Version: 1.3.2
+  DisplayName: Voice Live
+  ServiceName: Cognitive Services
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-ai-voicelive_1.3.2/sdk/voicelive/azure-ai-voicelive/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - The async connection now raises `ConnectionClosed` with the server's close reason when the WebSocket is closed, instead of an empty reason ([#45555](https://github.com/Azure/azure-sdk-for-python/issues/45555)).
+    - A WebSocket `CLOSING` message now ends `recv()` and iteration with `ConnectionClosed`, instead of logging "Unexpected WebSocket message type" and raising a misleading code `1006` "Empty WebSocket frame" error ([#45555](https://github.com/Azure/azure-sdk-for-python/issues/45555)).
+    - Voice Live tracing now records only non-sensitive MCP tool metadata without changing the session or response configuration sent to the service.
+- Name: azure-mgmt-containerservice
+  Version: 41.10.0
+  DisplayName: Resource Management - Container Service
+  ServiceName: Container Service
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-containerservice_41.10.0/sdk/containerservice/azure-mgmt-containerservice/CHANGELOG.md
+  ChangelogContent: ""
+- Name: azure-mgmt-network
+  Version: 34.0.0
+  DisplayName: Resource Management - Network
+  ServiceName: Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-network_34.0.0/sdk/network/azure-mgmt-network/CHANGELOG.md
+  ChangelogContent: ""
 
