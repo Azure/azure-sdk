@@ -495,4 +495,441 @@ entries:
     #### Bugs Fixed
 
     - Fixed SAS builder/client file system and path name validation to use ordinal comparisons in `DataLakeFileSystemClient`, `DataLakeDirectoryClient`, and `DataLakePathClient`, so culture-equivalent but service-distinct Unicode names are rejected when generating SAS URIs.
+- Name: Azure.ResourceManager.RecoveryServices
+  Version: 1.5.0
+  DisplayName: Resource Management - Recovery Services
+  ServiceName: Recovery Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.RecoveryServices_1.5.0/sdk/recoveryservices/Azure.ResourceManager.RecoveryServices/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.RecoveryServicesSiteRecovery
+  Version: 1.4.0
+  DisplayName: Resource Management - Recovery Services Site Recovery
+  ServiceName: Recovery Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.RecoveryServicesSiteRecovery_1.4.0/sdk/recoveryservices-siterecovery/Azure.ResourceManager.RecoveryServicesSiteRecovery/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.NetApp
+  Version: 1.20.0
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.NetApp_1.20.0/sdk/netapp/Azure.ResourceManager.NetApp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.Messaging.WebPubSub.Chat
+  Version: 1.0.0-beta.2
+  DisplayName: Web PubSub Chat
+  ServiceName: Web PubSub
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Regenerated the client from service API version `2026-08-01-preview`, now the default.
+    - Added pageable listing of rooms, users, topics, and rooms associated with a user.
+    - Added topic creation, retrieval, merge-patch updates, and conditional soft deletion, with topic lifecycle states and conversation metadata.
+    - Added `UpdateTopicOptions` and typed topic update methods returning the updated topic.
+    - Added `UpdateMessageOptions` for partial message updates, including explicit null assignments to clear the creator or content.
+
+    #### Breaking Changes
+
+    - Renamed `WebPubSubChatConversation.ParentRoom` to `RoomId`, including the model factory parameter; the wire property remains `parentRoom`.
+    - Renamed typed create-or-replace request parameters from `resource` to `role`, `room`, `member`, `user`, and `topic`.
+    - The typed `UpdateMessage` and `UpdateMessageAsync` overloads now accept `UpdateMessageOptions` instead of `WebPubSubChatMessage`. The `RequestContent` overloads are unchanged.
+    - Create message content with `WebPubSubChatMessageContent.FromText` or `FromBinary` instead of a parameterless constructor and writable properties.
+    - Removed the initial `continuationToken` parameter from next-link pageable list methods. Resume paging with `AsPages(page.ContinuationToken)` instead.
+- Name: Azure.ResourceManager.ContainerServiceFleet
+  Version: 1.4.0-beta.1
+  DisplayName: Resource Management - Container Service Fleet
+  ServiceName: Container Service Fleet
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.ContainerServiceFleet_1.4.0-beta.1/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.Network
+  Version: 1.18.0
+  DisplayName: Resource Management - Network
+  ServiceName: Network
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Network_1.18.0/sdk/network/Azure.ResourceManager.Network/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.CognitiveServices
+  Version: 1.8.0-beta.1
+  DisplayName: Resource Management - Cognitive Services
+  ServiceName: Cognitive Services
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.CognitiveServices_1.8.0-beta.1/sdk/cognitiveservices/Azure.ResourceManager.CognitiveServices/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.Chaos
+  Version: 1.2.0-beta.4
+  DisplayName: Resource Management - Chaos
+  ServiceName: Chaos
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Chaos_1.2.0-beta.4/sdk/chaos/Azure.ResourceManager.Chaos/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.Search.Documents
+  Version: 12.2.0-beta.1
+  DisplayName: Azure AI Search
+  ServiceName: Search
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Search.Documents_12.2.0-beta.1/sdk/search/Azure.Search.Documents/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed converting null strings to nullable extensible enum values to return null instead of throwing, matching the latest October GA SDK.
+    - Fixed ambiguous API key and configuration-based client registration extension calls while retaining the legacy static registration methods.
+    - Restored the October GA optional and partial positional arguments on vector query, knowledge source, synchronization state, facet result, and enumerable-based search index model factories.
+    - Preserved October GA model factory signatures, defaults, and scoring values while exposing preview-only response properties through additional factory overloads. Corrected selected-index listing forwarding, indexing configuration serialization, semantic and vector option roundtripping, and culture-sensitive numeric conversions.
+    - Preserved named-argument calls to October GA scoring function constructors.
+    - Preserved `fieldName` and `boost` when serializing customer-derived scoring functions.
+    - Corrected the Work IQ sample's authorization header.
+    - Fixed the source-name and file-ID argument order in the file knowledge source update and delete samples.
+    - Carried forward the latest October GA reasoning factory's optional, positional, and null argument behavior while retaining November reasoning effort fields.
+
+    #### Features Added
+
+    - Added support for `2026-11-01-preview`, now the default service version. Older supported GA service versions remain available.
+    - Added graph queries with typed results, diagnostics, statistics, explain plans, and provenance, along with graph knowledge source extraction, grounding, and retrieval models. Graph retrieval options use `KnowledgeSourceGraphParams`, `KnowledgeSourceGraphProvenanceParams`, and `KnowledgeSourceGraphHydrateDocumentsParams`.
+    - Added topic-graph vector search profiles and discriminated `NoneVectorQueryTopicGraph`, `DiverseVectorQueryTopicGraph`, and `BalancedVectorQueryTopicGraph` query options.
+    - Added facet-based filter-hint `AutoConfiguration`, knowledge source enrichment caching, and the `Gpt6Astra`, `Gpt6Sol`, `Gpt6Luna`, and `Gpt61Sol` model names.
+    - Added random scoring profiles with optional query-time seeds and agentic search options.
+    - Restored preview indexer cache, query, and knowledge retrieval capabilities from the full preview specification.
+    - Restored preview image vector queries, Azure Machine Learning vectorizers, and reported retrieval reasoning effort, removing the GA-only obsolete annotations from these APIs and their model factories.
+    - Carried forward the `2026-10-01` GA service version, knowledge base streaming contracts, document lookup authorization options, and token-credential client registration overloads.
+
+    #### Breaking Changes
+
+    - Removed the older preview service-version option; use `V2026_11_01_Preview` or a supported GA service version instead.
+    - Removed the preview-only `SearchClient.GetDocument<T>` and `GetDocumentAsync<T>` overloads that accepted `querySourceAuthorization` and `enableElevatedRead` directly (present in `12.1.0-beta.2`). Set `GetDocumentOptions.QuerySourceAuthorization` and `GetDocumentOptions.EnableElevatedRead` instead. The GA overloads accepting `GetDocumentOptions` remain unchanged. For example:
+
+    ```csharp
+    // Before (earlier preview):
+    await client.GetDocumentAsync<SearchDocument>(
+    "hotel-1", querySourceAuthorization: userToken, enableElevatedRead: false);
+
+    // After (the same options also work with synchronous GetDocument<T>):
+    await client.GetDocumentAsync<SearchDocument>("hotel-1", new GetDocumentOptions
+    {
+    QuerySourceAuthorization = userToken,
+    EnableElevatedRead = false
+    });
+    ```
+
+    - Renamed the preview `GetIndexStatsSummary` and `GetKnowledgeSourceFiles` pageable methods to `GetAllIndexStatsSummary` and `GetAllKnowledgeSourceFiles`. Generated pageable APIs for synonym maps, indexers, data sources, and skillsets now use `GetAll*` names; the existing buffered list APIs remain available.
+    - Updated preview knowledge source query-hint and retrieval models to match the `2026-11-01-preview` contract.
+    - Renamed the preview activity record property `ElapsedInMs` to `ElapsedMs`.
+    - Aligned preview knowledge base streaming models, retrieval overloads, and model factories with the October GA SDK contract.
+    - Renamed preview multipart file request types to `UploadKnowledgeSourceFileMultipartContent` and `UpdateKnowledgeSourceFileContent` to match the October GA SDK.
+- Name: Azure.ResourceManager.Search
+  Version: 1.4.0
+  DisplayName: Resource Management - Azure AI Search
+  ServiceName: Search
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Search_1.4.0/sdk/search/Azure.ResourceManager.Search/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.Communication.PhoneNumbers
+  Version: 1.6.0-beta.1
+  DisplayName: Communication Phone Numbers
+  ServiceName: Communication
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Communication.PhoneNumbers_1.6.0-beta.1/sdk/communication/Azure.Communication.PhoneNumbers/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Validate the destination of token-authenticated requests against the configured endpoint before authentication.
+- Name: Azure.Compute.Batch
+  Version: 1.1.0
+  DisplayName: Compute Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Preserved positional argument ordering in `ComputeBatchModelFactory.BatchNode`, `BatchPool`, `BatchPoolCreateOptions`, and `BatchPoolUpdateOptions` by appending new optional parameters and retaining the original binary-compatible overloads.
+    - Fixed registry server serialization to accept host names without requiring an absolute URI.
+    - Fixed deserialization of `diskReadIOps` and `diskWriteIOps` to accept both JSON numbers and legacy string-encoded values.
+    - Fixed shared-key authentication to include the content length when signing POST requests with an empty body.
+
+    #### Features Added
+
+    - Added support for service API version `2026-10-01`.
+    - Added mixed-VM pool configuration through `VirtualMachineSkuProfile` and the `VmSkuProfile` property on pool models.
+    - Added hardware customization, zone placement, and resiliency settings to `VirtualMachineConfiguration`.
+    - Exposed the new placement policy model as `ZonePlacement`.
+    - Added `BatchNode.PublicIPAddress` and `BatchNode.PublicIPv6Address`.
+    - Added `ContainerRegistryReference.RegistryServer` for registry host names while retaining the legacy `RegistryServerUri` property.
+    - Added `BatchClientOptions.Audience` to support Microsoft Entra authentication in Azure Government, Azure China, and custom clouds while retaining Azure Public Cloud as the default.
+- Name: Azure.ResourceManager.NetApp
+  Version: 1.21.0-beta.1
+  DisplayName: Resource Management - NetApp Files
+  ServiceName: NetApp Files
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.NetApp_1.21.0-beta.1/sdk/netapp/Azure.ResourceManager.NetApp/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.Batch
+  Version: 1.8.0
+  DisplayName: Resource Management - Batch
+  ServiceName: Batch
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Batch_1.8.0/sdk/batch/Azure.ResourceManager.Batch/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
+  Version: 1.1.0
+  DisplayName: Functions extension for WebPubSub for SocketIO
+  ServiceName: Extensions
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO_1.1.0/sdk/webpubsub/Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed OData filter operator precedence when sending to multiple rooms with `ExceptRooms`.
+    - Fixed Socket.IO trigger routing to match namespaces using case-sensitive ordinal comparisons. Namespaces that differ only by case now require separate trigger bindings.
+
+    #### Breaking Changes
+
+    - `AddSocketToRoom` now rejects room names, namespaces, and socket IDs containing `U+FFFD` or unpaired UTF-16 surrogates to prevent ambiguous group membership. This also rejects intentionally supplied `U+FFFD` characters. Sending to and removing members from existing rooms are unchanged.
+- Name: Azure.AI.AgentServer.Core
+  Version: 1.0.0
+  DisplayName: AI Agent Server - Core
+  ServiceName: Cognitive Services
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.AI.AgentServer.Core_1.0.0/sdk/agentserver/Azure.AI.AgentServer.Core/CHANGELOG.md
+  ChangelogContent: |-
+    #### Breaking Changes
+
+    - `FoundryStateStore` and the `FoundryStorage*Exception` types are now experimental
+    (`AAAS004`), and `AgentRestoreContext` joins the experimental snapshot lifecycle
+    contract (`AAAS002`). Existing code that uses these types fails to compile until the
+    corresponding diagnostic is suppressed (for example, `#pragma warning disable AAAS004`
+    or `<NoWarn>$(NoWarn);AAAS004</NoWarn>`).
+    - `ListRequestOrder` is now an extensible string-backed struct instead of an `enum`, so
+    callers can pass sort orders added by the service later. `FoundryStateStore.ListKeysAsync`
+    now takes `ListRequestOrder? order`, and `null` (the default) still sorts descending.
+    Its built-in values are named `Ascending` and `Descending`. Code using the previous
+    `Asc`/`Desc` member names, `switch` case labels, constants, or `Enum` APIs must be updated.
+    The local fallback supports only the built-in sort orders and throws
+    `NotSupportedException` for custom values.
+
+    #### Features Added
+
+    - Added experimental (`AAAS005`) [original-subject attribution](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core/ORIGINAL_SUBJECT.md) snapshots and an explicit per-call model header helper.
+    - Added memory-snapshot activation for resilient tasks. When
+    `FOUNDRY_MEMORY_SNAPSHOT_ENABLED=true`, enabled task definitions remain registered
+    during capture without constructing task storage or recovery workers. Restore
+    prepares the session-bound runtime before the application callback, then starts
+    automatic recovery after the callback completes.
+
+    #### Bugs Fixed
+
+    - Fixed hosted startup failing with `MissingMethodException` when Agent365 trace export
+    was enabled and a stable `Microsoft.OpenTelemetry` distro was resolved.
+    - Ensured snapshot rollback and host disposal join owned workers before releasing
+    stores, bound cleanup waits to the host shutdown timeout, and retained failed
+    cleanup for safe retry without blocking disposal of unrelated services.
+    - Paused automatic recovery and external task admission before restored
+    configuration is published, while preserving protocol scope for nested task
+    calls made by already-running workers.
+    - Resolved implicit file-replay storage roots after restoration and compared
+    effective task-provider bindings so equivalent hosted endpoints and irrelevant
+    local endpoint changes do not reject a restore.
+- Name: Azure.ResourceManager.DigitalAssets
+  Version: 1.0.0-beta.1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.DigitalAssets_1.0.0-beta.1/sdk/digitalassets/Azure.ResourceManager.DigitalAssets/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.EdgeOperator
+  Version: 1.0.0-beta.1
+  DisplayName: unknown
+  ServiceName: unknown
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.EdgeOperator_1.0.0-beta.1/sdk/edgeoperator/Azure.ResourceManager.EdgeOperator/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.Consumption
+  Version: 1.2.0-beta.1
+  DisplayName: Resource Management - Consumption
+  ServiceName: Consumption
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Consumption_1.2.0-beta.1/sdk/consumption/Azure.ResourceManager.Consumption/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.Terraform
+  Version: 1.0.0-beta.4
+  DisplayName: Resource Management - Terraform
+  ServiceName: Terraform
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Terraform_1.0.0-beta.4/sdk/terraform/Azure.ResourceManager.Terraform/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.MongoCluster
+  Version: 1.3.0-beta.1
+  DisplayName: Resource Management - Mongo Cluster
+  ServiceName: Mongo Cluster
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.MongoCluster_1.3.0-beta.1/sdk/mongocluster/Azure.ResourceManager.MongoCluster/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.DataProtectionBackup
+  Version: 1.10.0
+  DisplayName: Resource Management - Data Protection
+  ServiceName: Data Protection
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.DataProtectionBackup_1.10.0/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.ContainerRegistry
+  Version: 1.5.0-beta.5
+  DisplayName: Resource Management - Container Registry
+  ServiceName: Container Registry
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.ContainerRegistry_1.5.0-beta.5/sdk/containerregistry/Azure.ResourceManager.ContainerRegistry/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Microsoft.Azure.WebJobs.Extensions.WebPubSub
+  Version: 1.10.3
+  DisplayName: WebJobs Extensions - Web PubSub
+  ServiceName: Web PubSub
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Microsoft.Azure.WebJobs.Extensions.WebPubSub_1.10.3/sdk/webpubsub/Microsoft.Azure.WebJobs.Extensions.WebPubSub/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fix trigger routing for hub and event names containing periods.
+- Name: Azure.Security.KeyVault.Administration
+  Version: 4.9.0
+  DisplayName: Key Vault - Administration
+  ServiceName: Key Vault
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Security.KeyVault.Administration_4.9.0/sdk/keyvault/Azure.Security.KeyVault.Administration/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added support for service version `2026-04-01`.
+    - (From 4.9.0-beta.1) Added `KeyVaultEkmClient` to support External Key Management operations: `GetEkmConnection`, `CreateEkmConnection`, `UpdateEkmConnection`, `DeleteEkmConnection`, `GetEkmCertificate` and `CheckEkmConnection` (and their async counterparts).
+    - (From 4.9.0-beta.1) Added the `KeyVaultEkmConnection`, `EkmProxyClientCertificateInfo` and `EkmProxyInfo` models supporting the EKM client.
+
+    #### Breaking Changes
+
+    > These changes do not impact the API of stable versions such as 4.8.2. Only code written against a 4.9.0 beta version (4.9.0-beta.1 through 4.9.0-beta.5) may be affected.
+
+    - Removed `KeyVaultAdministrationClientOptions.ServiceVersion.V2026_01_01_Preview`; use `V2026_04_01` instead.
+    - Removed `KeyVaultAdministrationClientOptions.ServiceVersion.V2026_07_01_Preview`, the default service version in 4.9.0-beta.4 and 4.9.0-beta.5; use `V2026_04_01` instead.
+    - Removed the `KeyVaultEkmConnection(string, IEnumerable<byte[]>)` constructor; use `KeyVaultEkmConnection(string, IEnumerable<BinaryData>)` with `BinaryData.FromBytes` instead.
+    - Removed External Key Manager (EKM) proxy private endpoint support added in 4.9.0-beta.4, including the `CreateEkmPrivateEndpoint`, `GetEkmPrivateEndpoint`, `GetEkmPrivateEndpoints`, `DeleteEkmPrivateEndpoint`, and `GetEkmPrivateEndpointOperationStatus` methods (and their async counterparts) in `KeyVaultEkmClient`, the `KeyVaultEkmPrivateEndpoint*` models, the `KeyVaultEkmConnectivityMode` type, and the `KeyVaultEkmConnection.ConnectivityMode` property.
+    - Removed `IDisposable` and the `Dispose()` methods from `KeyVaultAccessControlClient`, `KeyVaultBackupClient`, `KeyVaultEkmClient`, and `KeyVaultSettingsClient`, added in 4.9.0-beta.3.
+    - Removed support for Proof-of-Possession (PoP) token binding in the Key Vault authentication policy, added in 4.9.0-beta.2.
+    - Renamed `KeyVaultEkmClientSettings.VaultBaseUrl` to `VaultUri`. The `KeyVaultEkmClient` configuration key is now `VaultUri` instead of `VaultBaseUrl`.
+
+    #### Bugs Fixed
+
+    - Fixed `KeyVaultEkmClient(KeyVaultEkmClientSettings)`, added in 4.9.0-beta.1, never authenticating requests. The client ignored `KeyVaultEkmClientSettings.CredentialProvider` and was built without the Key Vault authentication policy. The constructor now uses the configured credential and throws an `ArgumentNullException` if no credential is configured.
+    - Fixed an issue in the challenge-based authentication policy where a cached authentication challenge accepted with challenge resource verification disabled could be reused by a separate default-strict client without revalidating the challenge resource.
+    - Improved authentication challenge resource validation.
+    - (From 4.9.0-beta.3) Fixed a `NullReferenceException` in the challenge-based authentication policy that could occur when a Continuous Access Evaluation (CAE) claims challenge was received for an authority that had not yet been cached.
+- Name: Azure.Security.KeyVault.Keys
+  Version: 4.11.0
+  DisplayName: Key Vault - Keys
+  ServiceName: Key Vault
+  VersionType: GA
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.Security.KeyVault.Keys_4.11.0/sdk/keyvault/Azure.Security.KeyVault.Keys/CHANGELOG.md
+  ChangelogContent: |-
+    #### Features Added
+
+    - Added support for service version `2026-04-01`.
+    - (From 4.11.0-beta.1) Added the `ExternalKey` and `CreateExternalKeyOptions` models, the `KeyProperties.ExternalKey` property, and the new methods `CreateExternalKey` and `CreateExternalKeyAsync` in `KeyClient` for registering a Key Vault key whose material is held in an external HSM.
+    - (From 4.11.0-beta.3) Added the `SecureWrapKey` and `SecureUnwrapKey` methods (and their async counterparts) to `CryptographyClient` for secure wrap/unwrap operations on Managed HSM keys ([#60933](https://github.com/Azure/azure-sdk-for-net/pull/60933)).
+    - (From 4.11.0-beta.3) Added the `SecureKeyWrapAlgorithm` type, listing the algorithms supported by the secure wrap/unwrap operations.
+    - (From 4.11.0-beta.3) Added the `SecureWrapResult` and `SecureUnwrapResult` model classes wrapping the results of `SecureWrapKey` and `SecureUnwrapKey`, respectively.
+    - (From 4.11.0-beta.3) Added the `SecureWrapKey` and `SecureUnwrapKey` values to `KeyOperation`.
+
+    #### Breaking Changes
+
+    > These changes do not impact the API of stable versions such as 4.10.2. Only code written against a 4.11.0 beta version (4.11.0-beta.1 through 4.11.0-beta.6) may be affected.
+
+    - Removed `KeyClientOptions.ServiceVersion.V2026_01_01_Preview` and `CryptographyClientOptions.ServiceVersion.V2026_01_01_Preview`; use `V2026_04_01` instead.
+    - Removed `KeyClientOptions.ServiceVersion.V2026_07_01_Preview` and `CryptographyClientOptions.ServiceVersion.V2026_07_01_Preview`, the default service version in 4.11.0-beta.5 and 4.11.0-beta.6; use `V2026_04_01` instead.
+    - Removed support for Algorithm Key Pair (AKP) keys added in 4.11.0-beta.5, including the `KeyType.Akp` and `KeyType.AkpHsm` key types, the `AkpAlgorithm` type, the `CreateAkpKeyOptions` model, the `CreateAkpKey` and `CreateAkpKeyAsync` methods in `KeyClient`, and the `Algorithm` and `Pub` properties of `JsonWebKey`.
+    - Removed the `MLDsaSignOptions` and `MLDsaVerifyOptions` models, and the `Sign`, `SignAsync`, `Verify`, and `VerifyAsync` overloads in `CryptographyClient` that accept them.
+    - Removed `IDisposable` and the `Dispose()` methods from `KeyClient`, `CryptographyClient`, and `KeyResolver`, added in 4.11.0-beta.4.
+    - Removed support for Proof-of-Possession (PoP) token binding in the Key Vault authentication policy, added in 4.11.0-beta.2.
+
+    #### Bugs Fixed
+
+    - Fixed an issue in the challenge-based authentication policy where a cached authentication challenge accepted with challenge resource verification disabled could be reused by a separate default-strict client without revalidating the challenge resource.
+    - Improved authentication challenge resource validation.
+    - (From 4.11.0-beta.4) Fixed a `NullReferenceException` in the challenge-based authentication policy that could occur when a Continuous Access Evaluation (CAE) claims challenge was received for an authority that had not yet been cached.
+    - (From 4.11.0-beta.4) Fixed an issue in the challenge-based authentication policy where a cached authentication challenge, and the access token acquired for it, could be reused for a request to a different Key Vault or Managed HSM endpoint. The policy now resolves the challenge per request endpoint, ensuring a token acquired for one vault is never attached to a request to another.
+- Name: Azure.ResourceManager.NetworkSecurity
+  Version: 1.0.0-beta.2
+  DisplayName: Resource Management - Network Security
+  ServiceName: Network Security
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.ApplicationInsights
+  Version: 1.2.0-beta.1
+  DisplayName: Resource Management - Application Insights
+  ServiceName: Application Insights
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.ApplicationInsights_1.2.0-beta.1/sdk/applicationinsights/Azure.ResourceManager.ApplicationInsights/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.HorizonDB
+  Version: 1.0.0-beta.3
+  DisplayName: Resource Management - HorizonDB
+  ServiceName: HorizonDB
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.HorizonDB_1.0.0-beta.3/sdk/horizondb/Azure.ResourceManager.HorizonDB/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Azure.ResourceManager.DesktopVirtualization
+  Version: 1.4.0-beta.2
+  DisplayName: Resource Management - Desktop Virtualization
+  ServiceName: Desktop Virtualization
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.DesktopVirtualization_1.4.0-beta.2/sdk/desktopvirtualization/Azure.ResourceManager.DesktopVirtualization/CHANGELOG.md
+  ChangelogContent: ""
+- Name: Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
+  Version: 1.1.1
+  DisplayName: Functions extension for WebPubSub for SocketIO
+  ServiceName: Extensions
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO_1.1.1/sdk/webpubsub/Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO/CHANGELOG.md
+  ChangelogContent: |-
+    #### Other Changes
+
+    - Updated `Microsoft.AspNetCore.WebUtilities` dependency to 2.3.14.
+- Name: Azure.ResourceManager.Hci.Vm
+  Version: 1.0.0-beta.3
+  DisplayName: Resource Management - HCI VM
+  ServiceName: HCI VM
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-net/tree/Azure.ResourceManager.Hci.Vm_1.0.0-beta.3/sdk/azurestackhci/Azure.ResourceManager.Hci.Vm/CHANGELOG.md
+  ChangelogContent: ""
 
