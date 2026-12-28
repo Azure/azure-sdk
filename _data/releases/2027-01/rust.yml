@@ -1,0 +1,48 @@
+entries:
+- Name: azure_core_macros
+  Version: 1.0.1
+  DisplayName: Core - Macros
+  ServiceName: core
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_core_macros@1.0.1/sdk/core/azure_core_macros/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Fixed compilation with newer tracing dependencies.
+- Name: azure_messaging_eventhubs
+  Version: 0.17.1
+  DisplayName: Event Hubs
+  ServiceName: Event Hubs
+  VersionType: Beta
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_messaging_eventhubs@0.17.1/sdk/eventhubs/azure_messaging_eventhubs/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - The token refresher no longer stops refreshing a path for the life of the client when a JWT/Entra credential returns a token whose expiry did not advance, such as `azure_identity`'s `TokenCache` serving the cached token until 300 s before expiry while the refresher wakes at 360 s. The refresher now retries such a refresh with the existing backoff, so a long-lived `ProducerClient` keeps renewing its token instead of letting the broker cut the links after the token expires. Only pre-formed SAS tokens, which cannot be re-signed, are marked non-refreshable. ([#5813](https://github.com/Azure/azure-sdk-for-rust/issues/5813))
+- Name: azure_data_cosmos
+  Version: 1.1.2
+  DisplayName: Cosmos DB
+  ServiceName: Cosmos DB
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos@1.1.2/sdk/cosmos/azure_data_cosmos/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Send caller-supplied single session tokens unchanged and fix compound token handling after partition splits. ([#5778](https://github.com/Azure/azure-sdk-for-rust/pull/5778))
+    - Requires `azure_data_cosmos_driver` 1.1.2, which no longer depends on the yanked `azure_data_cosmos_macros` 1.1.0. ([#5824](https://github.com/Azure/azure-sdk-for-rust/pull/5824))
+- Name: azure_data_cosmos_driver
+  Version: 1.1.2
+  DisplayName: Cosmos DB Client Driver
+  ServiceName: Cosmos DB
+  VersionType: Patch
+  Hidden: false
+  ChangelogUrl: https://github.com/Azure/azure-sdk-for-rust/tree/azure_data_cosmos_driver@1.1.2/sdk/cosmos/azure_data_cosmos_driver/CHANGELOG.md
+  ChangelogContent: |-
+    #### Bugs Fixed
+
+    - Send caller-supplied single session tokens unchanged and fix compound token handling after partition splits. ([#5778](https://github.com/Azure/azure-sdk-for-rust/pull/5778))
+    - Accept `azure_data_cosmos_macros` 1.0.0 or later so dependency resolution no longer requires the yanked 1.1.0, which 1.1.1 depended on. ([#5824](https://github.com/Azure/azure-sdk-for-rust/pull/5824))
+
