@@ -82,6 +82,21 @@ Describe 'Package index source links' {
     $row | Should -Match 'GitHub \[2\.0\.0-beta\.1\]'
   }
 
+  It 'includes the JavaScript Data Transfer package with working package and source links' {
+    $catalog = Import-Csv (Join-Path $scriptsPath '../../_data/releases/latest/js-packages.csv')
+    $packages = @($catalog | Where-Object { $_.Package -eq '@azure/arm-datatransfer' })
+
+    $packages | Should -HaveCount 1
+    $packages[0].Type | Should -BeExactly 'mgmt'
+    $packages[0].New | Should -BeExactly 'true'
+    $packages[0].Hide | Should -Not -Be 'true'
+    $version = if ($packages[0].VersionGA) { $packages[0].VersionGA } else { $packages[0].VersionPreview }
+    $version | Should -Not -BeNullOrEmpty
+    $row = Get-Row $packages[0] (GetLinkTemplates 'js')
+    $row | Should -Match ([regex]::Escape("https://www.npmjs.com/package/@azure/arm-datatransfer/v/$version"))
+    $row | Should -Match ([regex]::Escape("https://github.com/Azure/azure-sdk-for-js/tree/@azure/arm-datatransfer_$version/sdk/azuredatatransfer/arm-datatransfer/"))
+  }
+
   It 'writes resolved source links to both Java markdown files' {
     $releaseFolder = Join-Path $TestDrive 'releases'
     $outputFolder = Join-Path $TestDrive 'output'
