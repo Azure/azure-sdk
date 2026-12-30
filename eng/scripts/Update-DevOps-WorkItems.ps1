@@ -158,7 +158,7 @@ function Get-CatalogRepoPath($packageName, $workItemRepoPath)
   if ($packageName.StartsWith("@azure-rest") -and !$workItemRepoPath.StartsWith("https")) {
     $linkTemplates = GetLinkTemplates "js"
     $trimmedPackage = $packageName -replace "@azure-rest/(.*)", "`$1-rest"
-    return ($linkTemplates["source_url_template"] -replace "item.RepoPath", $workItemRepoPath) -replace "item.TrimmedPackage", $trimmedPackage
+    return $linkTemplates["source_url_template"].Replace("item.RepoPath", $workItemRepoPath).Replace("item.TrimmedPackage", $trimmedPackage)
   }
   return $workItemRepoPath
 }

@@ -920,6 +920,17 @@ Describe 'Package names (issue 16628)' {
         Should -BeExactly 'Agriculture Platform - Management | Agriculture Platform' -Because 'Needs Review rows must inherit known WI names rather than exporting unknown over them'
     }
 
+    It 'replaces only literal placeholders when building an Azure REST package source URL' {
+      Mock GetLinkTemplates {
+        return @{
+          source_url_template = 'https://github.com/Azure/azure-sdk-for-js/tree/item.Package_item.Version/sdk/item.RepoPath/item.TrimmedPackage/?ref=item-RepoPath&name=item-TrimmedPackage'
+        }
+      } -ParameterFilter { $lang -eq 'js' }
+
+      Get-CatalogRepoPath '@azure-rest/ai-vision-image-analysis' 'vision' |
+        Should -BeExactly 'https://github.com/Azure/azure-sdk-for-js/tree/item.Package_item.Version/sdk/vision/ai-vision-image-analysis-rest/?ref=item-RepoPath&name=item-TrimmedPackage'
+    }
+
     It 'backfills RepoPath=<RepoPath> with Notes=<Notes> without changing other metadata precedence' -ForEach @(
       @{ RepoPath = 'NA'; Notes = ''; Version = '1.2.0b1' }
       @{ RepoPath = 'NA'; Notes = 'Reviewed names'; Version = '1.2.0' }
